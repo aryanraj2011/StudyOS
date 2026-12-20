@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A personal CBSE Class 10 study tracker for syllabus progress, daily tasks, revision and study time.">
+  <title>StudyOS · CBSE Class 10</title>
+  <style>
+:root{--accent:#8b7bff;--accent-rgb:139,123,255;--text:#e9e8f4;--muted:#9199b4;--bg:#0b1020;--card:#151d33;--card-rgb:21,29,51;--line:rgba(169,180,219,.13);--green:#57d6a2;--amber:#f5bd65;--red:#f07987;--cyan:#65c8e9;--radius:18px;--sidebar:248px;--shadow:0 18px 50px rgba(0,0,0,.22);font-family:'DM Sans',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{min-width:320px;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(circle at 82% -12%,rgba(var(--accent-rgb),.12),transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5;overflow-x:hidden}button,input,select,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:inherit}.app-shell{min-height:100vh}.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;background:rgba(13,19,37,.94);border-right:1px solid var(--line);padding:23px 15px 17px;display:flex;flex-direction:column;z-index:30;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;padding:0 10px 28px}.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#a99cff,#45cfc8);color:#101528;font-family:Manrope,sans-serif;font-size:23px;font-weight:800;box-shadow:0 7px 18px rgba(139,123,255,.27)}.brand-mark span{font-size:13px;color:#fff}.brand strong{display:block;font:800 17px Manrope,sans-serif;letter-spacing:-.5px}.brand small{display:block;color:#7c86a3;font-size:9px;font-weight:700;letter-spacing:1.3px;margin-top:2px}.nav-label{font-size:9px;color:#64708e;font-weight:700;letter-spacing:1.7px;padding:0 13px 10px}.primary-nav{display:grid;gap:4px}.nav-item{width:100%;height:43px;border:0;border-radius:12px;background:transparent;display:flex;align-items:center;gap:13px;padding:0 13px;color:#9ca5c0;text-align:left;transition:background .2s,color .2s,transform .18s;position:relative}.nav-item:hover{background:rgba(255,255,255,.055);color:#fff;transform:translateX(2px)}.nav-item.active{background:linear-gradient(90deg,rgba(var(--accent-rgb),.2),rgba(var(--accent-rgb),.08));color:#fff}.nav-item.active:before{content:"";position:absolute;left:-15px;top:10px;bottom:10px;width:3px;border-radius:0 4px 4px 0;background:var(--accent)}.nav-item>span{width:18px;text-align:center;font-size:17px;color:#8f9ab8}.nav-item.active>span{color:var(--accent)}.nav-item i{margin-left:auto;font-style:normal;font-size:10px;background:rgba(255,255,255,.07);padding:2px 7px;border-radius:20px;color:#aeb7d0}.sidebar-bottom{margin-top:auto}.mini-goal{margin:0 4px 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.mini-goal-top{display:flex;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:1px;color:#8c96b2}.mini-goal-top span:last-child{color:var(--accent)}.thin-track{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin:11px 0 7px;overflow:hidden}.thin-track span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--accent),#57d6d0);border-radius:9px;transition:width .5s}.mini-goal small{font-size:10px;color:#7f8aa8}.profile-strip{display:flex;align-items:center;gap:10px;margin:17px 4px 0;padding:14px 7px 0;border-top:1px solid var(--line)}.avatar{width:31px;height:31px;border-radius:10px;background:linear-gradient(135deg,#927fff,#56c9d5);display:grid;place-items:center;color:#11172a;font-weight:800}.profile-strip b{display:block;font-size:11px}.profile-strip small{display:block;color:#7e89a7;font-size:9px}.online-dot,.save-dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:auto;box-shadow:0 0 0 3px rgba(87,214,162,.12)}
+.main-area{margin-left:var(--sidebar);min-height:100vh;display:flex;flex-direction:column}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--line);background:rgba(12,17,33,.58);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}.topbar-left,.topbar-right,.breadcrumb{display:flex;align-items:center;gap:13px}.breadcrumb{font-size:12px;color:#75809e}.breadcrumb b{font-weight:400;color:#45506b}.breadcrumb strong{color:#e4e5f2;font-weight:600}.topbar-right{gap:17px}.save-state{display:flex;align-items:center;gap:8px;font-size:10px;color:#8d98b4}.save-dot{width:6px;height:6px;margin:0}.icon-button{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);color:#cbd0e5;display:grid;place-items:center;transition:all .2s}.icon-button:hover{background:rgba(var(--accent-rgb),.17);border-color:rgba(var(--accent-rgb),.4);transform:translateY(-1px)}.date-pill{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);padding:8px 11px;color:#aeb6ce;font-size:10px}.mobile-menu{display:none}.view-container{width:100%;max-width:1660px;margin:0 auto;padding:30px 34px 28px;flex:1}.app-footer{display:flex;justify-content:space-between;padding:13px 35px 18px;color:#515d7b;font-size:9px;letter-spacing:1.2px}.app-footer span:last-child{letter-spacing:0;font-size:10px}.app-footer i{color:var(--accent);font-style:normal;margin-left:4px}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.eyebrow{font-size:9px;letter-spacing:1.8px;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:7px}.page-heading h1{font:800 clamp(23px,2.2vw,31px) Manrope,sans-serif;letter-spacing:-1.1px;margin:0}.page-heading p{color:var(--muted);margin:6px 0 0;font-size:12px}.heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:rgba(255,255,255,.045);color:#cbd1e5;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .18s,background .18s,border .18s,box-shadow .18s;position:relative;overflow:hidden;min-height:36px}.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.23);transform:translateY(-1px)}.btn:active{transform:scale(.97)}.btn.primary{background:linear-gradient(120deg,var(--accent),#7066da);border-color:transparent;color:#fff;box-shadow:0 7px 22px rgba(var(--accent-rgb),.19)}.btn.primary:hover{box-shadow:0 10px 26px rgba(var(--accent-rgb),.27)}.btn.subtle{background:transparent}.btn.danger{color:#ff9ba6;border-color:rgba(240,121,135,.22)}.btn.success{color:var(--green);border-color:rgba(87,214,162,.26);background:rgba(87,214,162,.08)}.btn.small{padding:6px 9px;min-height:29px;font-size:10px;border-radius:8px}.btn.full{width:100%}.btn .btn-icon{font-size:14px}.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .55s linear;background:rgba(255,255,255,.24);pointer-events:none}@keyframes ripple{to{transform:scale(4);opacity:0}}
+.grid{display:grid;gap:15px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.stat-card,.panel,.subject-card,.chapter-card,.planner-card,.task-card,.report-card{background:rgba(var(--card-rgb),var(--card-alpha,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 28px rgba(0,0,0,.08)}.stat-card{padding:17px 18px;min-height:113px;position:relative;overflow:hidden;animation:rise .45s both}.stat-card:after{content:"";position:absolute;right:-17px;top:-24px;width:82px;height:82px;background:radial-gradient(circle,rgba(var(--accent-rgb),.15),transparent 70%);border-radius:50%}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#8995b2;font-size:10px}.stat-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:rgba(var(--accent-rgb),.14);color:var(--accent);font-size:15px}.stat-value{font:800 27px Manrope,sans-serif;letter-spacing:-.9px;margin-top:8px}.stat-foot{font-size:9px;color:#7d89a8;margin-top:1px}.stat-foot strong{color:#c8cce0;font-weight:600}.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.9fr);gap:16px}.panel{padding:18px 19px;margin-bottom:16px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h2{margin:0;font:700 14px Manrope,sans-serif;letter-spacing:-.25px}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:10px}.subtle-text{font-size:10px;color:#8490ad}.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.subject-card{padding:14px;position:relative;overflow:hidden;transition:transform .2s,border .2s}.subject-card:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.3)}.subject-card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}.subject-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:rgba(var(--subject-rgb),.13);color:var(--subject)}.subject-card-head strong{display:block;font:700 12px Manrope}.subject-card-head small{display:block;font-size:9px;color:#8691ae}.subject-pct{margin-left:auto;font:800 15px Manrope,sans-serif;color:#e8e8f4}.progress-line{height:6px;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden}.progress-line span{height:100%;display:block;width:0;border-radius:10px;background:var(--subject,var(--accent));transition:width .7s cubic-bezier(.2,.8,.2,1)}.subject-meta{display:flex;justify-content:space-between;margin-top:9px;color:#8490ae;font-size:9px}.today-overview{display:grid;grid-template-columns:1fr 1fr;gap:9px}.today-metric{padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.045)}.today-metric small{color:#8792ae;font-size:9px;display:block}.today-metric strong{font:700 18px Manrope,sans-serif;display:block;margin-top:4px}.today-metric .positive{color:var(--green)}.goal-input-row{display:flex;gap:7px;align-items:center;margin-top:14px}.field{width:100%;min-width:0;background:rgba(5,10,23,.42);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--text);font-size:11px}.field::placeholder{color:#65718e}.field:focus{border-color:rgba(var(--accent-rgb),.6)}.field-label{display:block;color:#929db8;font-size:10px;margin-bottom:6px;font-weight:600}.field-group{margin-bottom:12px}.textarea{min-height:80px;resize:vertical}.inline-field{max-width:120px}.progress-ring{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p,0%),rgba(255,255,255,.08) 0);position:relative}.progress-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}.progress-ring strong{position:relative;font:800 17px Manrope}.today-progress-wrap{display:flex;align-items:center;gap:15px}.today-progress-copy strong{font:700 19px Manrope,sans-serif;display:block}.today-progress-copy span{font-size:10px;color:var(--muted)}.empty-state{padding:26px 15px;text-align:center;color:#8591ae;border:1px dashed rgba(160,170,205,.18);border-radius:13px}.empty-state .empty-icon{font-size:22px;opacity:.6;margin-bottom:6px}.empty-state strong{display:block;color:#c5cbe0;font-size:12px;margin-bottom:3px}.empty-state p{font-size:10px;margin:0}
+/* subject tree */
+.subject-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px;scrollbar-width:thin}.subject-tab{white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);font-size:10px;color:#9ca7c2}.subject-tab.active{color:#fff;background:rgba(var(--accent-rgb),.18);border-color:rgba(var(--accent-rgb),.38)}.subject-summary{display:flex;align-items:center;gap:13px;padding:16px 18px;margin-bottom:14px}.subject-summary .subject-icon{width:43px;height:43px;font-size:20px}.subject-summary-main{flex:1}.subject-summary-main h2{margin:0;font:700 16px Manrope}.subject-summary-main p{margin:2px 0 0;color:var(--muted);font-size:10px}.subject-summary-stat{text-align:right}.subject-summary-stat strong{font:800 21px Manrope,sans-serif;display:block}.subject-summary-stat small{color:var(--muted);font-size:9px}.subject-tools{display:flex;gap:8px;align-items:center;margin-bottom:13px;flex-wrap:wrap}.subject-tools .field{flex:1;min-width:170px}.unit-heading{display:flex;justify-content:space-between;align-items:center;color:#a7b0c9;font-size:10px;font-weight:700;letter-spacing:.45px;margin:17px 2px 9px}.unit-heading span:last-child{color:#6f7b99;font-weight:500;font-size:9px}.chapter-list{display:grid;gap:9px}.chapter-card{overflow:hidden;animation:rise .32s both}.chapter-head{display:flex;align-items:center;gap:10px;padding:13px 14px;min-height:60px}.chapter-check,.topic-check{appearance:none;width:17px;height:17px;border:1.5px solid #697593;border-radius:5px;background:transparent;display:grid;place-items:center;flex:0 0 auto;cursor:pointer;transition:all .2s}.chapter-check:checked,.topic-check:checked{border-color:var(--green);background:var(--green)}.chapter-check:checked:after,.topic-check:checked:after{content:'✓';color:#0c1722;font-size:12px;font-weight:900}.chapter-title-wrap{flex:1;min-width:0}.chapter-title{font-size:12px;font-weight:700;display:block}.chapter-sub{color:#8290ad;font-size:9px;margin-top:2px}.chapter-progress{width:88px;flex:0 0 auto}.chapter-progress .progress-line{height:4px}.chapter-progress small{display:block;text-align:right;color:#8994b1;font-size:9px;margin-top:4px}.chapter-actions{display:flex;align-items:center;gap:5px}.expand-button{border:0;background:transparent;color:#8e9ab7;width:28px;height:28px;border-radius:8px}.expand-button:hover{background:rgba(255,255,255,.07)}.chapter-body{border-top:1px solid var(--line);padding:5px 14px 11px;animation:expandIn .25s both}.topic-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(160,170,205,.07)}.topic-row:last-child{border-bottom:0}.topic-title{flex:1;min-width:0;font-size:10px;color:#bcc4d9}.topic-title.done{text-decoration:line-through;color:#7f8ba7}.topic-actions{display:flex;gap:5px}.topic-assessment{font-size:8px;border:1px solid rgba(245,189,101,.2);border-radius:20px;color:var(--amber);padding:2px 6px;margin-left:5px}.chapter-foot{display:flex;justify-content:space-between;padding-top:9px;color:#7e8aa6;font-size:9px}.chapter-foot button{border:0;background:none;color:#94a0bd;font-size:9px}
+/* todo and planner */
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.date-control{display:flex;align-items:center;gap:8px}.date-control .field{width:auto}.todo-list{display:grid;gap:8px}.task-card{display:flex;align-items:center;gap:11px;padding:12px 13px;animation:taskEnter .38s cubic-bezier(.2,.8,.2,1) both;transition:opacity .25s,transform .25s,border .2s}.task-card.removing{opacity:0;transform:translateX(22px) scale(.97)}.task-checkbox{appearance:none;width:17px;height:17px;border:1.5px solid #74809e;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}.task-checkbox:checked{background:var(--green);border-color:var(--green)}.task-checkbox:checked:after{content:'✓';color:#0e1824;font-size:11px;font-weight:900}.task-info{flex:1;min-width:0}.task-info strong{display:block;font-size:11px}.task-info small{display:block;color:#8390ad;font-size:9px;margin-top:2px}.task-info.completed strong{text-decoration:line-through;color:#7f8aa4}.task-tag{padding:3px 7px;border-radius:20px;font-size:8px;color:#aeb7d0;background:rgba(255,255,255,.06)}.task-remove{border:0;background:transparent;color:#75819d;padding:5px 7px;border-radius:7px}.task-remove:hover{color:#ff9ba6;background:rgba(240,121,135,.1)}.day-subject-bars{display:grid;gap:10px}.day-subject-row{display:grid;grid-template-columns:50px 1fr 42px;align-items:center;gap:9px;font-size:9px;color:#9da8c2}.day-subject-row .progress-line{height:5px}.day-subject-row strong{text-align:right;color:#d7d9e8;font-size:9px}.planner-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:15px}.planner-card{padding:17px}.planner-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.planner-top h2{margin:0;font:700 14px Manrope}.planner-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-dow{text-align:center;color:#75819e;font-size:9px;padding:7px 0}.calendar-day{border:1px solid transparent;min-height:60px;border-radius:11px;background:rgba(255,255,255,.026);padding:7px;text-align:left;position:relative;color:#aab3ca;transition:all .2s}.calendar-day:hover{border-color:rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.08)}.calendar-day.selected{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.15);color:white}.calendar-day.today .day-number{color:var(--accent);font-weight:800}.calendar-day.empty{background:transparent;pointer-events:none}.day-number{font-size:10px}.day-dots{position:absolute;left:7px;bottom:7px;display:flex;gap:3px}.day-dot{width:4px;height:4px;border-radius:50%;background:var(--green)}.day-dot.planned{background:var(--amber)}.day-dot.inactive{background:var(--red)}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:#7f8ba7;font-size:9px}.legend-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}.planner-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.planner-metric{padding:11px;background:rgba(255,255,255,.035);border-radius:11px}.planner-metric small{color:#8591ae;font-size:9px}.planner-metric strong{display:block;font:700 18px Manrope,sans-serif;margin-top:3px}.planner-activity{display:grid;gap:8px}
+/* reports */
+.chart-wrap{width:100%;min-width:0;overflow:hidden}.chart{display:flex;align-items:flex-end;gap:5px;height:180px;padding:12px 2px 24px;border-bottom:1px solid var(--line);position:relative}.chart-col{flex:1;min-width:7px;height:100%;display:flex;justify-content:flex-end;flex-direction:column;align-items:center;position:relative;cursor:pointer}.chart-bar{width:min(18px,80%);border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--accent),rgba(var(--accent-rgb),.45));min-height:0;transition:height .4s,filter .2s}.chart-col:hover .chart-bar{filter:brightness(1.35)}.chart-bar.planned{background:rgba(245,189,101,.38);position:absolute;bottom:0}.chart-date{position:absolute;bottom:-20px;font-size:8px;color:#74809c;white-space:nowrap;transform:rotate(-35deg);transform-origin:top center}.chart-legend{display:flex;gap:15px;margin-top:7px;color:#8290ac;font-size:9px}.chart-legend span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--accent);margin-right:5px}.chart-legend span:last-child:before{background:rgba(245,189,101,.7)}.chart-tooltip{font-size:10px;color:#bdc5da;margin-top:9px;min-height:18px}.report-subject-row{display:grid;grid-template-columns:42px 1fr 50px;gap:10px;align-items:center;margin:12px 0;font-size:10px;color:#9ca7c1}.report-subject-row strong{text-align:right;color:#e0e2ef}.report-subject-row .progress-line{height:6px}
+/* revision/time/settings */
+.revision-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.revision-list{display:grid;gap:8px}.revision-entry{padding:11px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;gap:10px}.revision-entry div{flex:1;min-width:0}.revision-entry strong{display:block;font-size:10px}.revision-entry small{display:block;color:#8692ae;font-size:9px}.time-display{font:800 clamp(36px,6vw,58px) Manrope,sans-serif;letter-spacing:-2px;text-align:center;padding:16px 0 3px}.time-sub{text-align:center;color:#8d98b2;font-size:10px}.timer-actions{display:flex;gap:8px;justify-content:center;margin:15px 0 20px}.time-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.time-summary .today-metric{text-align:center}.time-summary .today-metric strong{font-size:17px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.theme-pickers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.color-field{display:grid;gap:7px;color:#a9b2ca;font-size:9px}.color-field input[type=color]{width:100%;height:44px;padding:4px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035)}input[type=range]{width:100%;accent-color:var(--accent)}.source-list{display:grid;gap:9px}.source-item{padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}.source-item a{color:#b8b0ff;text-decoration:none;font-size:10px;font-weight:600}.source-item a:hover{text-decoration:underline}.source-item p{margin:3px 0 0;color:#808ba8;font-size:9px}.warning-note{padding:11px 13px;background:rgba(245,189,101,.075);border:1px solid rgba(245,189,101,.18);border-radius:11px;color:#c8b58e;font-size:10px;line-height:1.5}.info-note{padding:11px 13px;background:rgba(101,200,233,.07);border:1px solid rgba(101,200,233,.15);border-radius:11px;color:#a6c9d8;font-size:10px;line-height:1.5}
+/* modal/toast/animations */
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,7,17,.72);backdrop-filter:blur(7px);z-index:100;display:grid;place-items:center;padding:18px;animation:fadeIn .18s}.modal-backdrop[hidden]{display:none}.modal{width:min(440px,100%);background:#151d33;border:1px solid rgba(174,183,220,.2);border-radius:18px;padding:21px;box-shadow:var(--shadow);animation:modalIn .24s}.modal h2{font:700 17px Manrope,sans-serif;margin:0 0 5px}.modal p{font-size:10px;color:#929db7;margin:0 0 17px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast-region{position:fixed;bottom:22px;right:23px;z-index:120;display:grid;gap:8px;width:min(320px,calc(100vw - 30px))}.toast{border:1px solid rgba(87,214,162,.22);border-radius:12px;background:rgba(20,34,49,.96);box-shadow:var(--shadow);padding:11px 13px;display:flex;align-items:center;gap:9px;animation:toastIn .3s both;backdrop-filter:blur(10px)}.toast.out{animation:toastOut .25s both}.toast-icon{width:23px;height:23px;border-radius:8px;display:grid;place-items:center;background:rgba(87,214,162,.14);color:var(--green)}.toast strong{display:block;font-size:10px}.toast small{display:block;color:#8b98b2;font-size:9px}.toast.remove{border-color:rgba(240,121,135,.2)}.toast.remove .toast-icon{background:rgba(240,121,135,.12);color:#f28d9a}.added-pop{animation:addedPop .45s cubic-bezier(.2,.8,.2,1)}.sparkle{display:inline-block;animation:sparkle .65s both}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes expandIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}@keyframes taskEnter{0%{opacity:0;transform:translateY(12px) scale(.98)}70%{transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:none}}@keyframes addedPop{0%{transform:scale(.95)}55%{transform:scale(1.06)}100%{transform:scale(1)}}@keyframes sparkle{0%{transform:scale(.4) rotate(-40deg);opacity:0}55%{transform:scale(1.3) rotate(20deg);opacity:1}100%{transform:scale(1);opacity:1}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}@keyframes toastIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}@keyframes toastOut{to{opacity:0;transform:translateX(15px)}}.mobile-overlay{display:none}
+@media(max-width:1180px){:root{--sidebar:220px}.view-container{padding:25px 23px}.topbar{padding:0 23px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:minmax(0,1.3fr) minmax(270px,.85fr)}}
+@media(max-width:880px){:root{--sidebar:248px}.sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}body.menu-open .sidebar{transform:translateX(0)}.mobile-overlay{position:fixed;inset:0;background:rgba(2,5,13,.6);z-index:25}.mobile-overlay.show{display:block}.mobile-menu{display:grid}.main-area{margin-left:0}.content-grid,.planner-layout{grid-template-columns:1fr}.topbar{height:60px}.save-state{display:none}.view-container{padding:23px 18px}.app-footer{padding:12px 18px}.page-heading{align-items:flex-start}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.view-container{padding:19px 13px 22px}.topbar{padding:0 13px}.topbar-right{gap:8px}.date-pill{font-size:9px;padding:7px 8px}.breadcrumb{gap:8px;font-size:10px}.page-heading{display:block;margin-bottom:18px}.page-heading h1{font-size:24px}.page-heading p{font-size:10px}.heading-actions{margin-top:13px}.stats-grid{gap:9px}.stat-card{padding:13px;min-height:100px}.stat-value{font-size:23px}.stat-top{font-size:9px}.stat-icon{width:25px;height:25px}.content-grid{gap:8px}.panel{padding:14px;border-radius:15px}.subject-grid{grid-template-columns:1fr 1fr;gap:8px}.subject-card{padding:11px}.subject-card-head{gap:7px}.subject-card-head strong{font-size:10px}.subject-icon{width:27px;height:27px;font-size:13px}.subject-pct{font-size:13px}.subject-meta{font-size:8px}.today-overview{gap:7px}.today-metric{padding:10px}.today-metric strong{font-size:16px}.subject-summary{padding:13px;gap:9px}.subject-summary-main h2{font-size:13px}.subject-summary-stat strong{font-size:17px}.subject-tools{gap:6px}.subject-tools .field{min-width:100%;order:-1}.chapter-head{padding:10px;gap:8px}.chapter-title{font-size:10px}.chapter-sub{font-size:8px}.chapter-progress{width:55px}.chapter-actions .btn{padding:5px 7px;font-size:9px}.chapter-check{width:16px;height:16px}.chapter-body{padding:4px 10px 9px}.topic-row{gap:7px}.topic-title{font-size:9px}.topic-actions .btn{font-size:8px;padding:4px 6px;min-height:25px}.topic-check{width:15px;height:15px}.chapter-foot{font-size:8px}.revision-columns{grid-template-columns:1fr}.theme-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-card{padding:12px}.calendar-day{min-height:49px;padding:5px;border-radius:8px}.day-number{font-size:9px}.calendar-dow{font-size:8px}.planner-top h2{font-size:12px}.planner-metrics{gap:7px}.task-card{padding:10px;gap:8px}.task-tag{display:none}.task-info strong{font-size:10px}.app-footer{font-size:8px}.app-footer span:last-child{font-size:8px}.time-summary{grid-template-columns:1fr 1fr}.chart{gap:2px;height:150px}.chart-date{font-size:7px}.toolbar .field{max-width:100%}}
+@media(max-width:360px){.stats-grid{grid-template-columns:1fr 1fr}.subject-grid{grid-template-columns:1fr}.subject-card{display:block}.page-heading h1{font-size:22px}.btn{font-size:10px;padding:8px 10px}.chapter-progress{display:none}.chapter-actions .btn{font-size:8px}.date-pill{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="StudyOS home">
+        <span class="brand-mark">S<span>•</span></span>
+        <span><strong>StudyOS</strong><small>CLASS X · 2026–27</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="subjects"><span>▤</span> Subjects <i id="navChapterCount">0</i></button>
+        <button class="nav-item" data-view="planner"><span>▦</span> Daily planner</button>
+        <button class="nav-item" data-view="todo"><span>☑</span> To-do list <i id="navTaskCount">0</i></button>
+        <button class="nav-item" data-view="revisions"><span>↻</span> Revision</button>
+        <button class="nav-item" data-view="time"><span>◷</span> Study time</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-goal">
+          <div class="mini-goal-top"><span>DAILY FOCUS</span><span id="miniGoalLabel">0%</span></div>
+          <div class="thin-track"><span id="miniGoalBar"></span></div>
+          <small id="miniGoalText">Set a target for today</small>
+        </div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="profile-strip"><div class="avatar">S</div><div><b>My Study Space</b><small>Personal dashboard</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>StudyOS</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="save-state" id="saveState"><span class="save-dot"></span> All changes saved</span>
+          <button class="icon-button" id="quickAdd" title="Add a quick task" aria-label="Add a quick task">＋</button>
+          <button class="date-pill" id="headerDate"></button>
+        </div>
+      </header>
+      <div id="appView" class="view-container" tabindex="-1"></div>
+      <footer class="app-footer"><span>STUDYOS · CLASS X</span><span>Local-first study workspace <i>✦</i></span></footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <script type="module">
+const DB_NAME = 'cbse-class10-study-tracker';
+const DB_VERSION = 1;
+const STORE = 'app-state';
+
+function defaultState() {
+  return {
+    schemaVersion: 1,
+    progress: {},
+    tasks: [],
+    planner: {},
+    revisions: [],
+    timeEntries: [],
+    reports: {},
+    customSubjects: [],
+    theme: {accent:'#8b7bff',text:'#e9e8f4',background:'#0b1020',card:'#151d33',transparency:96},
+    preferences: {motion:true},
+    timer: null,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+let dbPromise;
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('IndexedDB is unavailable'));
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Could not open local database'));
+  });
+  return dbPromise;
+}
+
+async function loadState() {
+  try {
+    const db = await openDB();
+    const saved = await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get('root');
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    if (saved) return { ...defaultState(), ...saved };
+  } catch (error) {
+    console.warn('IndexedDB read fallback:', error);
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem('cbse-study-state') || 'null');
+    return saved ? { ...defaultState(), ...saved } : defaultState();
+  } catch {
+    return defaultState();
+  }
+}
+
+async function saveState(state) {
+  state.updatedAt = new Date().toISOString();
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(state, 'root');
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error('Database write failed'));
+      tx.onabort = () => reject(tx.error || new Error('Database write aborted'));
+    });
+    return 'IndexedDB';
+  } catch (error) {
+    console.warn('IndexedDB write fallback:', error);
+    localStorage.setItem('cbse-study-state', JSON.stringify(state));
+    return 'Local storage fallback';
+  }
+}
+
+function validateBackup(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'The backup must be a JSON object.';
+  if (data.schemaVersion !== 1) return 'Unsupported backup version. Import a backup exported by this app.';
+  for (const key of ['progress','tasks','planner','revisions','timeEntries','reports','theme']) {
+    if (!(key in data)) return `Backup is missing the “${key}” section.`;
+  }
+  if (!Array.isArray(data.tasks) || !Array.isArray(data.revisions) || !Array.isArray(data.timeEntries)) return 'Tasks, revisions and time entries must be arrays.';
+  if (typeof data.progress !== 'object' || typeof data.planner !== 'object' || typeof data.reports !== 'object') return 'One or more backup sections have an invalid format.';
+  return null;
+}
+
+/* CBSE Class X, academic session 2026–27.
+   Subject headings and unit/chapter scope are seeded from CBSE curriculum sources.
+   Individual checkable learning points are deliberately concise study checkpoints,
+   not verbatim reproduction of NCERT textbook content. */
+const baseSubjects = [
+  {
+    id:'SCI', name:'Science', subtitle:'Science · 086', icon:'⚗', color:'#29c3b5', sourceStatus:'CBSE 2026–27 curriculum PDF',
+    groups:[
+      {name:'Chemical Substances — Nature and Behaviour', chapters:[
+        ['Chemical Reactions and Equations',['Chemical reactions and chemical equations','Balanced chemical equations','Combination and decomposition reactions','Displacement and double displacement reactions','Precipitation reactions','Exothermic and endothermic reactions','Oxidation and reduction']],
+        ['Acids, Bases and Salts',['Acids and bases in terms of H⁺ and OH⁻ ions','Indicators and properties of acids and bases','Neutralisation reaction','pH scale and everyday importance of pH','Preparation and uses of sodium hydroxide','Bleaching powder and baking soda','Washing soda and Plaster of Paris']],
+        ['Metals and Non-metals',['Physical and chemical properties','Reactivity series','Formation and properties of ionic compounds','Basic metallurgical processes','Corrosion and its prevention']],
+        ['Carbon and its Compounds',['Covalent bonding and properties','Versatile nature of carbon','Saturated and unsaturated hydrocarbons','Homologous series and nomenclature','Functional groups: halogens, alcohols, ketones and aldehydes','Combustion, oxidation, addition and substitution','Ethanol and ethanoic acid: properties and uses','Soaps and detergents']]
+      ]},
+      {name:'World of Living',chapters:[
+        ['Life Processes',['Nutrition in plants and animals','Respiration','Transportation in plants and animals','Excretion in plants and animals']],
+        ['Control and Coordination',['Tropic movements in plants','Plant hormones','Human nervous system','Voluntary, involuntary and reflex actions','Hormonal coordination in animals']],
+        ['How do Organisms Reproduce?',['Asexual reproduction','Sexual reproduction in flowering plants','Human reproductive system','Reproductive health']]
+      ]},
+      {name:'Natural Phenomena',chapters:[
+        ['Light — Reflection and Refraction',['Reflection by spherical mirrors','Image formation and mirror formula','Refraction and laws of refraction','Refractive index','Refraction through spherical lenses','Lens formula and magnification','Power of a lens']],
+        ['The Human Eye and the Colourful World',['Parts and working of the human eye','Defects of vision and their correction','Refraction through a prism','Dispersion of white light','Atmospheric refraction and scattering']]
+      ]},
+      {name:'Effects of Current',chapters:[
+        ['Electricity',['Electric current and potential difference','Ohm’s law','Resistance and resistivity','Factors affecting resistance','Series and parallel combinations','Heating effect of electric current','Electric power and relations between P, V, I and R']],
+        ['Magnetic Effects of Electric Current',['Magnetic field and field lines','Magnetic field due to a current-carrying conductor','Right-hand thumb rule','Force on a current-carrying conductor','Domestic electric circuits']]
+      ]},
+      {name:'Natural Resources',chapters:[
+        ['Our Environment',['Ecosystem and its components','Food chains and trophic levels','Environmental problems','Ozone depletion','Waste production and solutions','Biodegradable and non-biodegradable substances']]
+      ]},
+      {name:'Portfolio / formative learning (not year-end assessed)',chapters:[
+        {title:'Additional curriculum reading — not assessed in the year-end examination',topics:['Periodic Classification of Elements','Heredity and Evolution','Electric Effects of Electric Current'],assessment:'portfolio'}
+      ]}
+    ]
+  },
+  {
+    id:'SST',name:'Social Science',subtitle:'History · Geography · Political Science · Economics',icon:'🌍',color:'#f0a44d',sourceStatus:'CBSE 2026–27 Social Science curriculum PDF',
+    groups:[
+      {name:'History — India and the Contemporary World II',chapters:[
+        ['The Rise of Nationalism in Europe',['The French Revolution and the idea of the nation','Making of nationalism in Europe','Conservatism and the Treaty of Vienna','The age of revolutions','Unification of Germany and Italy','Visualising the nation','Nationalism and imperialism']],
+        ['Nationalism in India',['The First World War and the new economic and political situation','Satyagraha and the idea of non-violence','The Rowlatt Act and Jallianwala Bagh','Non-Cooperation and Civil Disobedience','Different groups and the movement','The sense of collective belonging']],
+        ['The Making of a Global World',['The pre-modern world','The nineteenth-century world economy','The inter-war economy','Rebuilding the world economy'] ],
+        ['The Age of Industrialisation',['Before the Industrial Revolution','Hand labour and steam power','Industrialisation in the colonies','Factories and workers','Market for goods']],
+        ['Print Culture and the Modern World',['The first printed books','Print comes to Europe','The print revolution and its impact','The reading mania','Print culture and the French Revolution','Print and censorship']]
+      ]},
+      {name:'Geography — Contemporary India II',chapters:[
+        ['Resources and Development',['Types of resources','Resource planning in India','Land resources and land use','Soil types and soil erosion','Conservation of resources']],
+        ['Forest and Wildlife Resources',['Biodiversity and its conservation','Flora and fauna in India','Causes of depletion','Conservation measures and community participation']],
+        ['Water Resources',['Water scarcity and need for conservation','Multipurpose river projects','Rainwater harvesting']],
+        ['Agriculture',['Types of farming','Cropping seasons','Major crops','Technological and institutional reforms','Contribution of agriculture']],
+        ['Minerals and Energy Resources',['Mode of occurrence of minerals','Ferrous and non-ferrous minerals','Non-metallic minerals','Conventional sources of energy','Non-conventional sources of energy','Conservation of minerals and energy']],
+        ['Manufacturing Industries',['Importance of manufacturing','Factors affecting industrial location','Major industries','Industrial pollution and environmental degradation','Control of environmental degradation']],
+        ['Lifelines of National Economy',['Roadways, railways and pipelines','Waterways and airways','Communication','International trade','Tourism as a trade']]
+      ]},
+      {name:'Political Science — Democratic Politics II',chapters:[
+        ['Power-sharing',['Case studies of Belgium and Sri Lanka','Major forms of power-sharing','Why power-sharing is desirable']],
+        ['Federalism',['What is federalism?','Features of federalism','How is federalism practised?','Decentralisation in India']],
+        ['Gender, Religion and Caste',['Gender and politics','Religion, communalism and politics','Caste inequalities and politics']],
+        ['Political Parties',['Why do we need political parties?','How many parties should we have?','National and state parties','Challenges to political parties','Reforming political parties']],
+        ['Outcomes of Democracy',['Accountable, responsive and legitimate government','Economic growth and development','Reduction of inequality and poverty','Accommodation of social diversity','Dignity and freedom of citizens']]
+      ]},
+      {name:'Economics — Understanding Economic Development',chapters:[
+        ['Development',['Different people and development goals','Income and other goals','National development','Comparing development between countries','Public facilities and sustainability']],
+        ['Sectors of the Indian Economy',['Primary, secondary and tertiary sectors','Comparing the three sectors','Employment and underemployment','Organised and unorganised sectors','Public and private sectors']],
+        ['Money and Credit',['Money as a medium of exchange','Modern forms of money','Loan activities of banks','Terms of credit','Formal and informal sources of credit','Self-help groups']],
+        ['Globalisation and the Indian Economy',['Production across countries','Interlinking production across countries','Foreign trade and integration of markets','Factors that enabled globalisation','Impact of globalisation in India']],
+        ['Consumer Rights',['Consumer in the marketplace','Consumer movement','Rights and responsibilities of consumers','Consumer redressal and standardisation']]
+      ]}
+    ]
+  },
+  {
+    id:'MATH',name:'Mathematics',subtitle:'Mathematics · Standard / Basic',icon:'∑',color:'#a78bfa',sourceStatus:'CBSE 2026–27 Mathematics curriculum PDF',
+    groups:[
+      {name:'Number Systems',chapters:[
+        ['Real Numbers',['Fundamental Theorem of Arithmetic — statement','Applications of the Fundamental Theorem of Arithmetic','Proof of irrationality of √2','Proof of irrationality of √3','Proof of irrationality of √5']]
+      ]},
+      {name:'Algebra',chapters:[
+        ['Polynomials',['Geometrical meaning of zeroes','Relationship between zeroes and coefficients of a quadratic polynomial']],
+        ['Pair of Linear Equations in Two Variables',['Graphical method of solution','Consistency and inconsistency','Algebraic conditions for number of solutions','Algebraic methods of solving a pair of equations']],
+        ['Quadratic Equations',['Standard form of a quadratic equation','Solutions by factorisation','Quadratic formula','Discriminant and nature of roots','Applications of quadratic equations']],
+        ['Arithmetic Progressions',['Recognising an arithmetic progression','Derivation of the nth term','Derivation of the sum of first n terms','Applications of arithmetic progressions']]
+      ]},
+      {name:'Coordinate Geometry',chapters:[
+        ['Coordinate Geometry',['Review of coordinate geometry','Distance formula','Section formula — internal division']]
+      ]},
+      {name:'Geometry',chapters:[
+        ['Triangles',['Similar triangles','Basic Proportionality Theorem and converse','Criteria for similarity: AA, SSS and SAS','Areas of similar triangles','Pythagoras theorem and converse']],
+        ['Circles',['Tangent at a point of a circle','Tangent perpendicular to radius at point of contact','Equal tangents from an external point']]
+      ]},
+      {name:'Trigonometry',chapters:[
+        ['Introduction to Trigonometry',['Trigonometric ratios of an acute angle','Well-defined trigonometric ratios','Trigonometric ratios of 30°, 45° and 60°','Relationships between trigonometric ratios']],
+        ['Some Applications of Trigonometry',['Line of sight','Angle of elevation and angle of depression','Heights and distances using 30°, 45° and 60°']]
+      ]},
+      {name:'Mensuration',chapters:[
+        ['Areas Related to Circles',['Circumference and area of a circle','Perimeter and area of a sector','Area of a segment and related problems']],
+        ['Surface Areas and Volumes',['Surface area of combinations of solids','Volume of combinations of solids','Problems involving cylinders, cones and spheres']]
+      ]},
+      {name:'Statistics and Probability',chapters:[
+        ['Statistics',['Mean of grouped data','Median of grouped data','Mode of grouped data']],
+        ['Probability',['Classical definition of probability','Simple problems on finding probability']]
+      ]}
+    ]
+  },
+  {
+    id:'IT',name:'Information Technology',subtitle:'IT · Code 402',icon:'⌘',color:'#56a8f5',sourceStatus:'Official CBSE Skill Education 2026–27 IT Code 402 PDF',
+    groups:[
+      {name:'Part A — Employability Skills',chapters:[
+        ['Communication Skills-II',['Methods of communication','Verbal and non-verbal communication','Feedback and communication barriers','Writing skills']],
+        ['Self-Management Skills-II',['Stress management','Self-awareness and self-motivation','Goal setting','Time management']],
+        ['ICT Skills-II',['Basic ICT skills','Computer maintenance and security','Working with files and folders']],
+        ['Entrepreneurial Skills-II',['Entrepreneurship and society','Qualities and functions of an entrepreneur','Entrepreneurial opportunities']],
+        ['Green Skills-II',['Sustainable development','Our role in sustainable development','Green economy and green jobs']]
+      ]},
+      {name:'Part B — Subject-Specific Skills',chapters:[
+        ['Digital Documentation (Advanced) — LibreOffice Writer',['Introduction to styles','Working with images','Advanced document features','Templates and document review / collaboration']],
+        ['Electronic Spreadsheet (Advanced) — LibreOffice Calc',['Analyse data using scenarios','Goal Seek','Linking spreadsheet data','Macros and automation','Sharing and reviewing spreadsheets']],
+        ['Database Management System — LibreOffice Base',['Database concepts and tables','Creating and modifying tables','Queries and relationships','Forms and reports','Data integrity']],
+        ['Maintain Healthy, Safe and Secure Working Environment',['Workplace health and safety','Workplace hazards and risk assessment','Emergency procedures','Security and safe working practices']]
+      ]},
+      {name:'Practical / Project Work',chapters:[
+        ['Practical work and portfolio',['Writer practical work','Calc practical work','Base practical work','Viva voce preparation','Interdisciplinary case-study project','Practical file / portfolio']]
+      ]}
+    ]
+  },
+  {
+    id:'HINDI',name:'Hindi',subtitle:'Hindi Course B · 085',icon:'अ',color:'#e68db8',sourceStatus:'Official CBSE Hindi Course B 2026–27 PDF',
+    groups:[
+      {name:'स्पर्श भाग–2 — गद्य खंड',chapters:[
+        ['बड़े भाई साहब',['पाठ का अध्ययन','मुख्य पात्र और संबंध','कथ्य और संदेश']],['डायरी का एक पन्ना',['ऐतिहासिक संदर्भ','घटनाक्रम','मुख्य विचार']],['तताँरा-वामीरो कथा',['लोककथा का स्वरूप','पात्र और घटनाएँ','सामाजिक संदेश']],['तीसरी कसम के शिल्पकार शैलेंद्र',['शैलेंद्र का व्यक्तित्व','फिल्म और साहित्य','रचनात्मक दृष्टि']],['अब कहाँ दूसरों के दुख से दुखी होने वाले',['संवेदना और मानवीयता','लेख का केंद्रीय विचार']],['पतझर में टूटी पत्तियाँ',['गिन्नी का सोना','झेन की देन','जीवन-दृष्टि']],['कारतूस',['ऐतिहासिक परिवेश','पात्र और संवाद','नाटक का उद्देश्य']]
+      ]},
+      {name:'स्पर्श भाग–2 — काव्य खंड',chapters:[
+        ['कबीर — साखी',['साखियों का भावार्थ','भाषा और काव्य-सौंदर्य']],['मीरा — पद',['भक्ति-भाव','पदों का भावार्थ']],['मनुष्यता',['मानवता का संदेश','कविता का भावार्थ']],['पर्वत प्रदेश में पावस',['प्रकृति-चित्रण','काव्य-सौंदर्य']],['तोप',['प्रतीक और व्यंग्य','कविता का संदेश']],['कर चले हम फ़िदा',['देशभक्ति का भाव','काव्य-सौंदर्य']],['आत्मत्राण',['आत्मबल और प्रार्थना','कविता का भावार्थ']]
+      ]},
+      {name:'संचयन भाग–2 — पूरक पाठ्यपुस्तक',chapters:[
+        ['हरिहर काका',['कथानक और पात्र','सामाजिक समस्या','कहानी का संदेश']],['सपनों के-से दिन',['बाल्यकाल के अनुभव','संस्मरण की विशेषताएँ']],['टोपी शुक्ला',['मित्रता और सामाजिक सद्भाव','पात्र-चित्रण','कहानी का संदेश']]
+      ]},
+      {name:'व्यावहारिक व्याकरण',chapters:[
+        ['पदबंध',['पदबंध की पहचान और प्रकार','वाक्य में पदबंध का प्रयोग']],['रचना के आधार पर वाक्य रूपांतरण',['वाक्य के भेद','सरल, संयुक्त और मिश्र वाक्य में रूपांतरण']],['समास',['समास की पहचान','समास-विग्रह','समास के प्रकार']],['मुहावरे',['मुहावरों के अर्थ','वाक्य में उचित प्रयोग']]
+      ]},
+      {name:'रचनात्मक लेखन',chapters:[
+        ['अनुच्छेद लेखन',['संकेत-बिंदुओं के आधार पर अनुच्छेद']],['औपचारिक पत्र लेखन',['पत्र का प्रारूप','विषय-वस्तु और भाषा']],['सूचना लेखन',['संक्षिप्त और स्पष्ट सूचना']],['विज्ञापन लेखन',['आकर्षक शीर्षक और मुख्य जानकारी']],['ई-मेल / लघुकथा लेखन',['औपचारिक ई-मेल','दिए गए विषय पर लघुकथा']]
+      ]},
+      {name:'अपठित बोध और भाषा कौशल',chapters:[
+        ['अपठित गद्यांश',['दो अपठित गद्यांश पढ़ना','बोध, चिंतन और विश्लेषण आधारित प्रश्न']]
+      ]}
+    ],
+    notes:['CBSE excludes questions from बिहारी-दोहे (पूरा पाठ), मधुर-मधुर मेरे दीपक जल (पूरा पाठ), and गिरगिट (पूरा पाठ, Anton Chekhov) for this examination syllabus.','संचयन भाग–2 में कोई पाठ नहीं हटाया गया है.']
+  },
+  {
+    id:'ENG',name:'English',subtitle:'Language & Literature · 184',icon:'Aa',color:'#ee8e74',sourceStatus:'CBSE Class X 2026–27 subject listing; detailed syllabus text in linked PDF is internally headed 2025–26 (see verification note)',
+    groups:[
+      {name:'First Flight — Prose',chapters:[
+        ['A Letter to God',['Plot and setting','Character and theme','Text-based questions']],['Nelson Mandela: Long Walk to Freedom',['Apartheid and freedom','Mandela’s ideals','Key ideas and vocabulary']],['Two Stories about Flying',['His First Flight','The Black Aeroplane','Themes and narrative']],['From the Diary of Anne Frank',['Diary form','Anne’s voice and character','Themes']],['Glimpses of India',['A Baker from Goa','Coorg','Tea from Assam']],['Mijbil the Otter',['Narrative and description','Mijbil’s behaviour','Themes']],['Madam Rides the Bus',['Valli’s character','Journey and observations','Themes']],['The Sermon at Benares',['Buddha’s teaching','Kisa Gotami','Central message']],['The Proposal',['Play structure','Characters and conflict','Humour and satire']]
+      ]},
+      {name:'First Flight — Poems',chapters:[
+        ['Dust of Snow',['Central idea','Imagery and symbolism']],['Fire and Ice',['Theme and contrast','Poetic devices']],['A Tiger in the Zoo',['Contrast and imagery','Poetic devices']],['How to Tell Wild Animals',['Humour and poetic devices']],['The Ball Poem',['Loss and responsibility','Imagery']],['Amanda!',['Imagination and freedom','Tone and repetition']],['The Trees',['Symbolism and imagery','Central idea']],['Fog',['Extended metaphor','Imagery']],['The Tale of Custard the Dragon',['Ballad form','Character and humour']],['For Anne Gregory',['Theme and poetic devices']]
+      ]},
+      {name:'Footprints Without Feet — Supplementary Reader',chapters:[
+        ['A Triumph of Surgery',['Characters and plot','Theme']],['The Thief’s Story',['Hari Singh and Anil','Trust and transformation']],['The Midnight Visitor',['Ausable and Max','Suspense and wit']],['A Question of Trust',['Horace Danby','Irony and deception']],['Footprints Without Feet',['Griffin','Science and responsibility']],['The Making of a Scientist',['Richard Ebright','Curiosity and perseverance']],['The Necklace',['Matilda and irony','Appearance and reality']],['Bholi',['Character development','Education and dignity']],['The Book that Saved the Earth',['Play structure','Humour and satire']]
+      ]},
+      {name:'Grammar and Writing',chapters:[
+        ['Grammar',['Tenses','Modals','Subject–verb concord','Determiners','Reported speech: statements, questions and commands']],['Formal Letter Writing',['Letter to the Editor','Complaint / enquiry / placing an order (as prescribed by current paper pattern)']],['Analytical Paragraph',['Interpreting data, charts or cues','Organising comparison and inference']]
+      ]},
+      {name:'Reading and Workbook',chapters:[
+        ['Reading Comprehension',['Discursive passage','Case-based factual passage']],['Words and Expressions–II',['Workbook Units 1–4','Workbook Units 7–11']]
+      ]}
+    ]
+  }
+];
+
+const curriculumSources = [
+  {label:'CBSE Curriculum 2026–27 (Class X)',url:'https://cbseacademic.nic.in/curriculum_2027.html',note:'Official curriculum landing page.'},
+  {label:'CBSE Information Technology Code 402 · 2026–27',url:'https://cbseacademic.nic.in/web_material/Curriculum27/sec/402-IT-X.pdf',note:'Official Department of Skill Education PDF.'},
+  {label:'CBSE Hindi Course B · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_B_SecP1_2026-27.pdf',note:'Official syllabus PDF. Three listed literature selections excluded from exam questions.'},
+  {label:'CBSE Mathematics · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf',note:'Official Class X mathematics syllabus PDF.'},
+  {label:'CBSE Science · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf',note:'Official Class X science syllabus PDF.'},
+  {label:'CBSE Social Science · 2026–27',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf',note:'Official Class X social science syllabus PDF.'},
+  {label:'CBSE English Language & Literature · Class X (linked 2026–27 collection)',url:'https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf',note:'The PDF is hosted in the 2026–27 curriculum collection, but the detailed pages containing the chapter, grammar and workbook lists are internally headed 2025–26. The English checklist is therefore provisional pending a clearly labelled 2026–27 detailed syllabus or school confirmation.'}
+];
+
+
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const app = $('#appView');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const uid = () => (crypto?.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(16).slice(2)}`);
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = (iso, options={day:'numeric',month:'short',weekday:'short'}) => { if(!iso) return '—'; return new Intl.DateTimeFormat('en-IN',options).format(new Date(`${iso}T12:00:00`)); };
+const fmtHours = n => `${Number(n||0).toFixed(1)}h`;
+const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+
+let state = await loadState();
+let activeView = 'overview';
+let activeSubject = 'SCI';
+let subjectFilter = 'all';
+let subjectSearch = '';
+let expanded = new Set();
+let selectedDate = state.selectedDate || todayISO();
+let currentMonth = new Date(`${selectedDate}T12:00:00`);
+let saveTimer = null;
+let activeTimerInterval = null;
+let focusSeconds = 0;
+let chartHoverDate = null;
+
+function allSubjects(){
+  const merged = baseSubjects.map(s=>({...s,groups:s.groups.map(g=>({...g,chapters:g.chapters.map((raw,ci)=>{
+    const ch = Array.isArray(raw) ? {title:raw[0],topics:raw[1]} : raw;
+    const chapterId = `${s.id.toLowerCase()}-${slug(g.name)}-${slug(ch.title)}-${ci}`;
+    const baseTopics=(ch.topics||[]).map((topic,ti)=>typeof topic==='string'?({id:`${chapterId}-t${ti+1}`,title:topic,chapterId,subjectId:s.id,assessment:ch.assessment||null}):({...topic,id:topic.id||`${chapterId}-t${ti+1}`,chapterId,subjectId:s.id,assessment:topic.assessment||ch.assessment||null}));const extraTopics=(state.customContent?.[s.id]?.topics?.[chapterId]||[]).map(t=>({...t,chapterId,subjectId:s.id,custom:true}));return {...ch,id:chapterId,subjectId:s.id,groupName:g.name,topics:[...baseTopics,...extraTopics]};
+  })}))}));
+  for (const [subjectId,custom] of Object.entries(state.customContent||{})){
+    const subject = merged.find(s=>s.id===subjectId); if(!subject) continue;
+    for (const c of custom.chapters||[]){
+      let group=subject.groups.find(g=>g.name===c.groupName); if(!group){group={name:c.groupName,chapters:[]};subject.groups.push(group)}
+      const chapterId=c.id;
+      group.chapters.push({...c,subjectId,topics:(c.topics||[]).map(t=>({...t,chapterId,subjectId}))});
+    }
+  }
+  return merged;
+}
+let subjects = allSubjects();
+function getTopic(id){for(const s of subjects)for(const g of s.groups)for(const c of g.chapters)for(const t of c.topics)if(t.id===id)return t;return null;}
+function getChapter(id){for(const s of subjects)for(const g of s.groups)for(const c of g.chapters)if(c.id===id)return c;return null;}
+function getSubject(id){return subjects.find(s=>s.id===id);}
+function progressOfTopic(id){return !!state.progress[id]?.done;}
+function countTopics(s){return s.groups.flatMap(g=>g.chapters).flatMap(c=>c.topics).length;}
+function subjectStats(s){const chapters=s.groups.flatMap(g=>g.chapters);const topics=chapters.flatMap(c=>c.topics);const done=topics.filter(t=>progressOfTopic(t.id)).length;const completedChapters=chapters.filter(c=>c.topics.length && c.topics.every(t=>progressOfTopic(t.id))).length;return {chapters:chapters.length,completedChapters,topics:topics.length,done,pending:topics.length-done,pct:topics.length?Math.round(done/topics.length*100):0};}
+function overallStats(){const stats=subjects.map(s=>subjectStats(s));return {chapters:stats.reduce((a,x)=>a+x.chapters,0),completedChapters:stats.reduce((a,x)=>a+x.completedChapters,0),topics:stats.reduce((a,x)=>a+x.topics,0),done:stats.reduce((a,x)=>a+x.done,0),pending:stats.reduce((a,x)=>a+x.pending,0),revisions:state.revisions.length,activeDays:[...new Set([...Object.keys(state.planner),...Object.keys(state.reports),...state.tasks.map(t=>t.date),...Object.values(state.progress).map(p=>p.completedAt).filter(Boolean),...state.timeEntries.map(x=>x.date)])].filter(d=>dayMetrics(d).status==='active').length,studyHours:state.timeEntries.reduce((a,x)=>a+Number(x.hours||0),0)+Object.values(state.planner).reduce((a,p)=>a+Number(p.actualHours||0),0)};}
+function tasksFor(date=selectedDate){return state.tasks.filter(t=>t.date===date);}
+function plannerFor(date=selectedDate){return state.planner[date]||{targetTopics:0,targetHours:0,actualHours:0,notes:''};}
+function completedCountFor(date){return subjects.flatMap(s=>s.groups).flatMap(g=>g.chapters).flatMap(c=>c.topics).filter(t=>state.progress[t.id]?.done && state.progress[t.id]?.completedAt===date).length;}
+function completedBySubjectFor(date){return subjects.map(s=>({id:s.id,name:s.id,count:s.groups.flatMap(g=>g.chapters).flatMap(c=>c.topics).filter(t=>state.progress[t.id]?.done&&state.progress[t.id]?.completedAt===date).length})).filter(x=>x.count>0);}
+function dayMetrics(date){const plan=state.planner[date];const tasks=tasksFor(date);const done=completedCountFor(date);const hours=state.timeEntries.filter(x=>x.date===date).reduce((a,x)=>a+Number(x.hours||0),0)+(Number(plan?.actualHours)||0);const targetTopics=Number(plan?.targetTopics)||0;const targetHours=Number(plan?.targetHours)||0;const hasPlan=tasks.length>0||targetTopics>0||targetHours>0;const hasRecord=!!plan||!!state.reports[date]||tasks.length>0||hours>0||done>0;let status='none';if(done>0||hours>0)status='active';else if(hasPlan)status='planned';else if(hasRecord)status='inactive';return {date,tasks:tasks.length,done,hours,targetTopics,targetHours,status,subjectCounts:completedBySubjectFor(date)};}
+function activeDaysCount(){const dates=new Set([...Object.keys(state.planner),...Object.keys(state.reports),...state.tasks.map(t=>t.date),...state.progress ? Object.values(state.progress).map(p=>p.completedAt).filter(Boolean):[],...state.timeEntries.map(x=>x.date)]);return [...dates].filter(d=>['active','planned'].includes(dayMetrics(d).status)).length;}
+function currentDayPct(){const m=dayMetrics(todayISO());const planned=Math.max(m.targetTopics,m.tasks);return planned?Math.round(m.done/planned*100):0;}
+function updateSubjects(){subjects=allSubjects();}
+
+function persist(){
+  $('#saveState').innerHTML='<span class="save-dot" style="background:var(--amber)"></span> Saving…';
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{const method=await saveState(state);$('#saveState').innerHTML=`<span class="save-dot"></span> Saved · ${method==='IndexedDB'?'On this device':'Fallback storage'}`;}
+    catch(e){$('#saveState').innerHTML='<span class="save-dot" style="background:var(--red)"></span> Save failed';toast('Could not save automatically. Export a backup.','error');}
+  },120);
+}
+function applyTheme(){const t=state.theme||defaultState().theme;document.documentElement.style.setProperty('--accent',t.accent);document.documentElement.style.setProperty('--accent-rgb',hexRgb(t.accent));document.documentElement.style.setProperty('--text',t.text);document.documentElement.style.setProperty('--bg',t.background);document.documentElement.style.setProperty('--card',t.card);document.documentElement.style.setProperty('--card-rgb',hexRgb(t.card));document.documentElement.style.setProperty('--card-alpha',Number(t.transparency)/100);document.querySelector('meta[name="theme-color"]').content=t.background;}
+function hexRgb(hex){const h=String(hex||'#888888').replace('#','');const n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);return `${(n>>16)&255},${(n>>8)&255},${n&255}`;}
+function toast(title,detail='',type='success'){
+  const node=document.createElement('div');node.className=`toast ${type==='remove'?'remove':''}`;node.innerHTML=`<span class="toast-icon">${type==='remove'?'−':'✓'}</span><span><strong>${esc(title)}</strong><small>${esc(detail)}</small></span>`;$('#toastRegion').append(node);setTimeout(()=>{node.classList.add('out');setTimeout(()=>node.remove(),250)},2700);
+}
+function buttonRipple(ev){const b=ev.target.closest('.btn');if(!b)return;const r=document.createElement('span');const rect=b.getBoundingClientRect();const size=Math.max(rect.width,rect.height);r.className='ripple';r.style.width=r.style.height=`${size}px`;r.style.left=`${ev.clientX-rect.left-size/2}px`;r.style.top=`${ev.clientY-rect.top-size/2}px`;b.append(r);setTimeout(()=>r.remove(),600);}
+function render(){
+  applyTheme();
+  $('#headerDate').textContent=fmtDate(todayISO(),{weekday:'short',day:'numeric',month:'short'});
+  $('#navTaskCount').textContent=state.tasks.filter(t=>t.date===selectedDate&&!t.done).length;
+  $('#navChapterCount').textContent=overallStats().chapters;
+  const p=plannerFor(todayISO());const goal=p.targetTopics||0;const done=completedCountFor(todayISO());const pct=goal?clamp(Math.round(done/goal*100),0,100):0;
+  $('#miniGoalLabel').textContent=`${pct}%`;$('#miniGoalBar').style.width=`${pct}%`;$('#miniGoalText').textContent=goal?`${done} of ${goal} topics completed`:'Set a target for today';
+  const titles={overview:'Overview',subjects:'Subjects',planner:'Daily planner',todo:'To-do list',revisions:'Revision',time:'Study time',reports:'Reports',settings:'Settings'};
+  $('#pageCrumb').textContent=titles[activeView]||'Overview';
+  $$('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
+  const views={overview:renderOverview,subjects:renderSubjects,planner:renderPlanner,todo:renderTodo,revisions:renderRevisions,time:renderTime,reports:renderReports,settings:renderSettings};
+  app.innerHTML=(views[activeView]||renderOverview)();
+  bindProgressRings();
+}
+function bindProgressRings(){ $$('.progress-ring').forEach(n=>n.style.setProperty('--p',`${n.dataset.pct||0}%`)); }
+function pageHeading(eyebrow,title,sub,actions=''){return `<div class="page-heading"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${sub}</p></div><div class="heading-actions">${actions}</div></div>`;}
+function statCard(label,value,foot,icon){return `<article class="stat-card"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></article>`;}
+function renderOverview(){
+  const o=overallStats(),m=dayMetrics(todayISO()),p=plannerFor(todayISO());
+  const subjectCards=subjects.map(s=>{const st=subjectStats(s);return `<button class="subject-card" data-action="open-subject" data-subject="${s.id}" style="--subject:${s.color};--subject-rgb:${hexRgb(s.color)};text-align:left;color:inherit"><div class="subject-card-head"><span class="subject-icon">${s.icon}</span><span><strong>${s.id}</strong><small>${s.name}</small></span><span class="subject-pct">${st.pct}%</span></div><div class="progress-line"><span style="width:${st.pct}%"></span></div><div class="subject-meta"><span>${st.completedChapters}/${st.chapters} chapters done</span><span>${st.done} done · ${st.pending} pending</span></div></button>`}).join('');
+  const pending=tasksFor(todayISO()).filter(t=>!t.done).slice(0,4);
+  const totalPlan=Math.max(m.tasks,m.targetTopics);const dailyPct=totalPlan?clamp(Math.round(m.done/totalPlan*100),0,100):0;
+  const greeting=`Good ${new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'}. Keep your momentum.`;
+  return `${pageHeading('YOUR LEARNING OVERVIEW',greeting,'One place to manage your Class 10 syllabus, daily work and revision.',`<button class="btn" data-action="go-view" data-view="planner">▦ Plan my day</button><button class="btn primary" data-action="quick-task">＋ Quick task</button>`)}
+    <div class="grid stats-grid">${statCard('CHAPTERS COMPLETED',`${o.completedChapters}<span style="font-size:13px;color:#7f8aa6"> / ${o.chapters}</span>`,`<strong>${o.chapters-o.completedChapters}</strong> chapters remaining`,'▤')}${statCard('TOPIC PROGRESS',`${o.done}<span style="font-size:13px;color:#7f8aa6"> / ${o.topics}</span>`,`<strong>${o.topics?Math.round(o.done/o.topics*100):0}%</strong> overall · ${o.pending} topics pending`,'✓')}${statCard('REVISION SESSIONS',o.revisions,'Across all completed topics','↻')}${statCard('TOTAL STUDY TIME',fmtHours(o.studyHours),`${o.activeDays} active or planned study days`,'◷')}</div>
+    <div class="content-grid"><div><section class="panel"><div class="panel-head"><div><h2>Subject progress</h2><p>Your six subjects at a glance</p></div><button class="btn small subtle" data-action="go-view" data-view="subjects">View syllabus →</button></div><div class="subject-grid">${subjectCards}</div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Today’s focus</h2><p>${fmtDate(todayISO(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div><span class="task-tag">LIVE SUMMARY</span></div><div class="today-progress-wrap"><div class="progress-ring" data-pct="${dailyPct}"><strong>${dailyPct}%</strong></div><div class="today-progress-copy"><strong>${m.done} / ${totalPlan||0} topics</strong><span>${totalPlan?'daily target or planned tasks':'Set a target or add tasks to begin'}</span><div style="margin-top:8px;color:#8591ad;font-size:10px">Actual study: <b style="color:#e1e3f0">${fmtHours(m.hours)}</b></div></div></div><div class="today-overview" style="margin-top:15px"><div class="today-metric"><small>Pending in today’s list</small><strong>${tasksFor(todayISO()).filter(t=>!t.done).length}</strong></div><div class="today-metric"><small>Target study hours</small><strong>${fmtHours(p.targetHours)}</strong></div></div><div class="goal-input-row"><input class="field inline-field" id="quickGoal" type="number" min="0" max="30" step="1" value="${p.targetTopics||''}" placeholder="Topics" aria-label="Daily topic target"><button class="btn primary small" data-action="save-quick-goal">Save daily target</button></div></section></div>
+    <div><section class="panel"><div class="panel-head"><div><h2>Today’s to-do</h2><p>Your next study actions</p></div><button class="btn small subtle" data-action="go-view" data-view="todo">See all →</button></div>${pending.length?`<div class="todo-list">${pending.map(t=>taskCard(t,true)).join('')}</div>`:`<div class="empty-state"><div class="empty-icon">✦</div><strong>Nothing queued yet</strong><p>Add a chapter or topic from your syllabus to start today’s list.</p><button class="btn small" style="margin-top:12px" data-action="go-view" data-view="subjects">Explore subjects</button></div>`}</section>
+    <section class="panel"><div class="panel-head"><div><h2>Study streak</h2><p>Recent activity · real saved data</p></div></div>${renderMiniActivity()}</section></div></div>`;
+}
+function renderMiniActivity(){const end=new Date(`${todayISO()}T12:00:00`);const cells=[];for(let i=13;i>=0;i--){const d=new Date(end);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);const m=dayMetrics(key);cells.push(`<span title="${fmtDate(key)} · ${m.done} completed · ${m.status}" style="background:${m.status==='active'?'var(--green)':m.status==='planned'?'var(--amber)':m.status==='inactive'?'var(--red)':'rgba(255,255,255,.07)'}"></span>`)}return `<div style="display:flex;gap:5px;flex-wrap:wrap;margin:15px 0 8px">${cells.join('')}</div><div class="calendar-legend"><span><i class="legend-dot" style="background:var(--green)"></i>Active</span><span><i class="legend-dot" style="background:var(--amber)"></i>Planned</span><span><i class="legend-dot" style="background:rgba(255,255,255,.16)"></i>No record</span></div>`}
+
+function renderSubjects(){
+  const s=getSubject(activeSubject)||subjects[0];const st=subjectStats(s);const chapterCards=s.groups.map(g=>{
+    const chapters=g.chapters.filter(c=>{const q=subjectSearch.toLowerCase();const text=(c.title+' '+c.topics.map(t=>t.title).join(' ')).toLowerCase();const match=!q||text.includes(q);const done=c.topics.filter(t=>progressOfTopic(t.id)).length;if(subjectFilter==='completed'&&done!==c.topics.length)return false;if(subjectFilter==='pending'&&done===c.topics.length)return false;return match;});
+    if(!chapters.length)return '';
+    return `<div class="unit-heading"><span>${esc(g.name)}</span><span>${chapters.length} chapters</span></div><div class="chapter-list">${chapters.map(chapterCard).join('')}</div>`;
+  }).join('');
+  const tabs=subjects.map(x=>`<button class="subject-tab ${x.id===s.id?'active':''}" data-action="choose-subject" data-subject="${x.id}">${x.icon} ${x.id}</button>`).join('');
+  const actions=`<button class="btn small" data-action="expand-all">＋ Expand all</button><button class="btn small" data-action="collapse-all">− Collapse all</button><button class="btn small primary" data-action="add-chapter">＋ Add chapter</button>`;
+  return `${pageHeading('SYLLABUS MANAGEMENT','Subject tracker','Follow your syllabus from chapter level down to each learning checkpoint.',actions)}<div class="subject-tabs">${tabs}</div>
+    <section class="panel subject-summary"><span class="subject-icon" style="background:${s.color}22;color:${s.color}">${s.icon}</span><div class="subject-summary-main"><h2>${s.name}</h2><p>${esc(s.subtitle)} · ${esc(s.sourceStatus)}</p></div><div class="subject-summary-stat"><strong>${st.pct}%</strong><small>${st.completedChapters}/${st.chapters} chapters · ${st.done}/${st.topics} topics</small></div></section>
+    ${s.notes?`<div class="warning-note" style="margin-bottom:13px">${s.notes.map(esc).join('<br>')}</div>`:''}
+    <div class="subject-tools"><input id="subjectSearch" class="field" value="${esc(subjectSearch)}" placeholder="Search chapters or topics…"><select id="subjectFilter" class="field" style="width:auto;min-width:130px"><option value="all" ${subjectFilter==='all'?'selected':''}>All chapters</option><option value="pending" ${subjectFilter==='pending'?'selected':''}>Pending</option><option value="completed" ${subjectFilter==='completed'?'selected':''}>Completed</option></select><span class="subtle-text">${st.pending} topics pending</span></div>
+    ${chapterCards||`<div class="empty-state"><strong>No matching chapters</strong><p>Try another search or filter.</p></div>`}`;
+}
+function chapterCard(c){const done=c.topics.filter(t=>progressOfTopic(t.id)).length;const pct=c.topics.length?Math.round(done/c.topics.length*100):0;const isOpen=expanded.has(c.id);const pending=c.topics.filter(t=>!progressOfTopic(t.id));const chapterTaskIds=state.tasks.filter(t=>t.date===selectedDate&&t.chapterId===c.id&&!t.done);const allAdded=pending.length>0&&chapterTaskIds.length>0;const btnText=allAdded?'✓ Added · Remove':'＋ Add to To-do';
+  return `<article class="chapter-card" data-chapter="${c.id}"><div class="chapter-head"><input class="chapter-check" type="checkbox" data-action="toggle-chapter" data-chapter="${c.id}" ${pct===100&&c.topics.length?'checked':''} aria-label="Mark ${esc(c.title)} complete"><div class="chapter-title-wrap"><span class="chapter-title">${esc(c.title)} ${c.assessment?'<span class="topic-assessment">Portfolio</span>':''}</span><span class="chapter-sub">${done} of ${c.topics.length} topics complete · ${pending.length} pending</span></div><div class="chapter-progress"><div class="progress-line"><span style="width:${pct}%"></span></div><small>${pct}%</small></div><div class="chapter-actions"><button class="btn small ${allAdded?'success':''}" data-action="toggle-chapter-todo" data-chapter="${c.id}">${btnText}</button><button class="expand-button" data-action="toggle-expand" data-chapter="${c.id}" aria-label="${isOpen?'Collapse':'Expand'} chapter">${isOpen?'⌃':'⌄'}</button></div></div>
+    ${isOpen?`<div class="chapter-body">${c.topics.map(t=>topicRow(t)).join('')}<div class="chapter-foot"><span>${done===c.topics.length&&c.topics.length?'✦ Chapter completed':'Keep going — every topic counts.'}</span><div style="display:flex;gap:10px"><button data-action="add-topic" data-chapter="${c.id}">＋ Add custom topic</button>${c.custom?`<button data-action="edit-chapter" data-chapter="${c.id}">Edit chapter</button><button data-action="delete-chapter" data-chapter="${c.id}">Delete chapter</button>`:''}</div></div></div>`:''}</article>`;
+}
+function topicRow(t){const done=progressOfTopic(t.id);const exists=state.tasks.some(task=>task.topicId===t.id&&task.date===selectedDate&&!task.done);return `<div class="topic-row"><input class="topic-check" type="checkbox" data-action="toggle-topic" data-topic="${t.id}" ${done?'checked':''} aria-label="Mark ${esc(t.title)} complete"><span class="topic-title ${done?'done':''}">${esc(t.title)} ${t.assessment?'<span class="topic-assessment">Portfolio</span>':''}</span><div class="topic-actions"><button class="btn small ${exists?'success':''}" data-action="toggle-topic-todo" data-topic="${t.id}">${exists?'✓ Added · Remove':done?'↻ Add revision':'＋ Add to To-do'}</button>${t.custom?`<button class="btn small" data-action="edit-topic" data-topic="${t.id}" title="Edit topic">✎</button><button class="btn small danger" data-action="delete-topic" data-topic="${t.id}" title="Delete topic">×</button>`:''}</div></div>`;}
+
+function taskCard(t,compact=false){const s=getSubject(t.subjectId);return `<div class="task-card" data-task-card="${t.id}"><input class="task-checkbox" type="checkbox" data-action="complete-task" data-task="${t.id}" ${t.done?'checked':''} aria-label="Complete ${esc(t.title)}"><div class="task-info ${t.done?'completed':''}"><strong>${esc(t.title)}</strong><small>${esc(s?.id||'CUSTOM')} · ${t.revision?'Revision session':t.chapterId?'Syllabus task':'Quick task'}${t.done?' · Completed':''}</small></div><span class="task-tag">${t.revision?'REVISION':t.done?'DONE':'TO-DO'}</span>${compact?`<button class="task-remove" data-action="remove-task" data-task="${t.id}" title="Remove from list">×</button>`:`<button class="task-remove" data-action="remove-task" data-task="${t.id}" title="Remove from list">Remove</button>`}</div>`;}
+function renderTodo(){const tasks=tasksFor(selectedDate);const done=tasks.filter(t=>t.done).length;return `${pageHeading('DAILY ACTIONS','To-do list',`Tasks for ${fmtDate(selectedDate,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Add and remove controls stay synchronised with the syllabus.`,`<button class="btn" data-action="clear-todo">Clear day</button><button class="btn primary" data-action="quick-task">＋ Add task</button>`)}<section class="panel"><div class="panel-head"><div><h2>Daily tasks</h2><p>${done} completed · ${tasks.length-done} pending · ${tasks.length} total</p></div><div class="date-control"><input type="date" class="field" id="selectedDateInput" value="${selectedDate}"></div></div><div class="progress-line" style="margin-bottom:15px"><span style="width:${tasks.length?done/tasks.length*100:0}%"></span></div>${tasks.length?`<div class="todo-list">${tasks.map(t=>taskCard(t)).join('')}</div>`:`<div class="empty-state"><div class="empty-icon">☑</div><strong>Your list is clear</strong><p>Go to a subject and use “Add to To-do” on a chapter or topic.</p><button class="btn small" style="margin-top:12px" data-action="go-view" data-view="subjects">Browse syllabus</button></div>`}</section><div class="info-note">When you add a chapter, all of its pending topics are added individually. Already-completed topics can be added again as revision tasks.</div>`;}
+
+function renderPlanner(){const year=currentMonth.getFullYear(),month=currentMonth.getMonth();const first=new Date(year,month,1);const offset=(first.getDay()+6)%7;const days=new Date(year,month+1,0).getDate();const cells=[];for(let i=0;i<offset;i++)cells.push('<div class="calendar-day empty"></div>');for(let day=1;day<=days;day++){const d=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const m=dayMetrics(d);const statusDot=m.status==='active'?'active':m.status==='planned'?'planned':m.status==='inactive'?'inactive':'';cells.push(`<button class="calendar-day ${d===selectedDate?'selected':''} ${d===todayISO()?'today':''}" data-action="select-day" data-date="${d}"><span class="day-number">${day}</span><span class="day-dots">${statusDot?`<i class="day-dot ${statusDot==='planned'?'planned':statusDot==='inactive'?'inactive':''}"></i>`:''}</span></button>`)}
+  const p=plannerFor();const tasks=tasksFor();const m=dayMetrics(selectedDate);const total=Math.max(m.tasks,m.targetTopics);const pct=total?Math.round(m.done/total*100):0;return `${pageHeading('DATE-WISE ORGANISATION','Daily planner','Choose any date, set a target, plan topics and write a daily note.',`<button class="btn" data-action="today">Today</button><button class="btn primary" data-action="save-report">Save daily report</button>`)}<div class="planner-layout"><section class="planner-card"><div class="planner-top"><button class="icon-button" data-action="month-prev" aria-label="Previous month">‹</button><h2>${new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric'}).format(currentMonth)}</h2><button class="icon-button" data-action="month-next" aria-label="Next month">›</button></div><div class="planner-calendar">${['MON','TUE','WED','THU','FRI','SAT','SUN'].map(x=>`<div class="calendar-dow">${x}</div>`).join('')}${cells.join('')}</div><div class="calendar-legend"><span><i class="legend-dot" style="background:var(--green)"></i>Active day</span><span><i class="legend-dot" style="background:var(--amber)"></i>Planned, incomplete</span><span><i class="legend-dot" style="background:var(--red)"></i>Recorded inactive</span><span><i class="legend-dot" style="background:#63708f"></i>No record</span></div></section>
+    <section class="planner-card"><div class="planner-top"><div><div class="eyebrow">SELECTED DAY</div><h2>${fmtDate(selectedDate,{weekday:'long',day:'numeric',month:'long'})}</h2></div><span class="task-tag">${m.status.toUpperCase()}</span></div><div class="planner-metrics"><div class="planner-metric"><small>Topics completed</small><strong>${m.done}/${total||0}</strong></div><div class="planner-metric"><small>Daily completion</small><strong>${pct}%</strong></div></div><div class="field-group"><label class="field-label" for="dayTopicGoal">Daily topic target</label><input class="field" id="dayTopicGoal" type="number" min="0" max="100" value="${p.targetTopics||''}" placeholder="e.g. 8"></div><div class="field-group"><label class="field-label" for="dayHourGoal">Target study hours</label><input class="field" id="dayHourGoal" type="number" min="0" max="24" step="0.5" value="${p.targetHours||''}" placeholder="e.g. 3"></div><div class="field-group"><label class="field-label" for="dayActualHours">Actual study hours (manual entry)</label><input class="field" id="dayActualHours" type="number" min="0" max="24" step="0.25" value="${p.actualHours||''}" placeholder="Do not enter planned hours here"></div><div class="field-group"><label class="field-label" for="dayNotes">Daily notes</label><textarea class="field textarea" id="dayNotes" placeholder="What went well? What should you revisit?">${esc(p.notes||'')}</textarea></div><button class="btn primary full" data-action="save-day-plan">Save day details</button><div class="panel-head" style="margin:18px 0 9px"><h2>Completed by subject</h2><span class="subtle-text">${m.done} topics total</span></div>${m.subjectCounts.length?`<div class="day-subject-bars">${m.subjectCounts.map(x=>`<div class="day-subject-row"><span>${x.id}</span><div class="progress-line"><span style="width:${m.done?x.count/m.done*100:0}%;background:${getSubject(x.id)?.color}"></span></div><strong>${x.count}/${m.done}</strong></div>`).join('')}</div>`:`<div class="empty-state"><strong>No completed topics yet</strong><p>Your subject contributions will appear here.</p></div>`}</section></div><section class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Planned tasks for this date</h2><p>${tasks.length} items in the selected day’s list</p></div><button class="btn small" data-action="go-view" data-view="todo">Open to-do list →</button></div>${tasks.length?`<div class="todo-list">${tasks.map(t=>taskCard(t,true)).join('')}</div>`:`<div class="empty-state"><strong>No planned tasks</strong><p>Add topics from the subject tracker to plan this day.</p></div>`}</section>`;}
+
+function renderRevisions(){const completed=subjects.flatMap(s=>s.groups).flatMap(g=>g.chapters).flatMap(c=>c.topics).filter(t=>state.progress[t.id]?.done);const revisionTasks=state.tasks.filter(t=>t.revision);const revisedIds=new Set(state.revisions.map(r=>r.topicId));const pending=revisionTasks.filter(t=>!t.done);return `${pageHeading('SPACED PRACTICE','Revision manager','Keep first-time completion separate from repeat revision sessions.',`<button class="btn" data-action="go-view" data-view="todo">Revision to-do →</button>`)}<div class="grid stats-grid">${statCard('FIRST-TIME COMPLETE',completed.length,'Topics marked complete for the first time','✓')}${statCard('REVISION SESSIONS',state.revisions.length,'Saved repeat study sessions','↻')}${statCard('AWAITING REVISION',pending.length,'Revision tasks not yet completed','◷')}${statCard('TOPICS REVISED',revisedIds.size,'Unique topics revisited','✦')}</div><div class="revision-columns"><section class="panel"><div class="panel-head"><div><h2>Completed topics</h2><p>Add one to revision without resetting its first completion date.</p></div></div>${completed.length?`<div class="revision-list">${completed.map(t=>{const c=getChapter(t.chapterId);return `<div class="revision-entry"><span class="subject-icon" style="width:28px;height:28px;font-size:11px">${getSubject(t.subjectId)?.icon||'✓'}</span><div><strong>${esc(t.title)}</strong><small>${esc(t.subjectId)} · first completed ${fmtDate(state.progress[t.id].firstCompletedAt||state.progress[t.id].completedAt,{day:'numeric',month:'short',year:'numeric'})}</small></div><button class="btn small" data-action="add-revision" data-topic="${t.id}">↻ Add again</button></div>`}).join('')}</div>`:`<div class="empty-state"><strong>No completed topics yet</strong><p>Complete topics in your subject tracker to see them here.</p></div>`}</section><section class="panel"><div class="panel-head"><div><h2>Revision history</h2><p>Each completed revision is recorded by date.</p></div></div>${state.revisions.length?`<div class="revision-list">${[...state.revisions].reverse().map(r=>{const t=getTopic(r.topicId);return `<div class="revision-entry"><span class="subject-icon">↻</span><div><strong>${esc(t?.title||r.title||'Custom topic')}</strong><small>${fmtDate(r.date,{day:'numeric',month:'short',year:'numeric'})} · ${esc(r.subjectId||t?.subjectId||'')}</small></div><span class="task-tag">REVISED</span></div>`}).join('')}</div>`:`<div class="empty-state"><strong>No revision sessions yet</strong><p>Use “Add again” on any completed topic.</p></div>`}</section></div>`;}
+
+function renderTime(){const total=state.timeEntries.reduce((a,x)=>a+Number(x.hours||0),0)+Object.values(state.planner).reduce((a,p)=>a+Number(p.actualHours||0),0);const todayHours=dayMetrics(todayISO()).hours;const weekStart=new Date(`${todayISO()}T12:00:00`);weekStart.setDate(weekStart.getDate()-6);const weekISO=weekStart.toISOString().slice(0,10);const week=state.timeEntries.filter(x=>x.date>=weekISO&&x.date<=todayISO()).reduce((a,x)=>a+Number(x.hours||0),0)+Object.entries(state.planner).filter(([d])=>d>=weekISO&&d<=todayISO()).reduce((a,[,p])=>a+Number(p.actualHours||0),0);const isRunning=!!state.timer;const weekDays=Array.from({length:7},(_,i)=>{const d=new Date(`${todayISO()}T12:00:00`);d.setDate(d.getDate()-(6-i));const date=d.toISOString().slice(0,10);return {date,actual:dayMetrics(date).hours,target:Number(plannerFor(date).targetHours)||0}});const maxHours=Math.max(1,...weekDays.map(d=>Math.max(d.actual,d.target)));return `${pageHeading('FOCUS AND CONSISTENCY','Study time','Track actual time spent studying. Planned hours are never counted as actual time.',`<button class="btn" data-action="manual-time">＋ Add study time</button>`)}<div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Focus timer</h2><p>Start when you begin studying and stop when you finish.</p></div><span class="task-tag">${isRunning?'RUNNING':'READY'}</span></div><div class="time-display" id="focusClock">${isRunning?formatElapsed(Date.now()-state.timer.startedAt):'00:00:00'}</div><div class="time-sub">${isRunning?`Session started ${new Date(state.timer.startedAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}`:'Your study session will be saved as actual time.'}</div><div class="timer-actions">${isRunning?`<button class="btn danger" data-action="stop-timer">■ Stop and save</button>`:`<button class="btn primary" data-action="start-timer">▶ Start focus session</button>`}<button class="btn" data-action="manual-time">＋ Manual entry</button></div><div class="time-summary"><div class="today-metric"><small>Today</small><strong>${fmtHours(todayHours)}</strong></div><div class="today-metric"><small>Last 7 days</small><strong>${fmtHours(week)}</strong></div><div class="today-metric"><small>Overall</small><strong>${fmtHours(total)}</strong></div></div></section><section class="panel"><div class="panel-head"><div><h2>Recent time entries</h2><p>Actual study time saved by date</p></div></div>${state.timeEntries.length?`<div class="revision-list">${[...state.timeEntries].reverse().slice(0,8).map(x=>`<div class="revision-entry"><span class="subject-icon">◷</span><div><strong>${fmtHours(x.hours)} study time</strong><small>${fmtDate(x.date,{weekday:'short',day:'numeric',month:'short'})}${x.note?` · ${esc(x.note)}`:''}</small></div><button class="btn small" data-action="edit-time" data-id="${x.id}">Edit</button><button class="task-remove" data-action="delete-time" data-id="${x.id}" title="Delete entry">×</button></div>`).join('')}</div>`:`<div class="empty-state"><strong>No study time logged yet</strong><p>Use the timer or add a manual entry.</p></div>`}</section></div><section class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Target vs actual · last 7 days</h2><p>Bars show recorded time against each day’s target.</p></div></div><div class="day-subject-bars">${weekDays.map(d=>`<div class="day-subject-row"><span>${new Date(`${d.date}T12:00:00`).toLocaleDateString('en-IN',{weekday:'short'})}</span><div class="progress-line"><span style="width:${d.target?clamp(d.actual/d.target*100,0,100):d.actual?100:0}%;background:${d.target&&d.actual>=d.target?'var(--green)':'var(--accent)'}"></span></div><strong>${d.actual.toFixed(1)} / ${d.target.toFixed(1)}h</strong></div>`).join('')}</div></section>`;}
+function formatElapsed(ms){const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');}
+
+function renderReports(){const from=new Date('2026-12-20T12:00:00'),to=new Date('2027-01-31T12:00:00');const days=[];for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){const date=d.toISOString().slice(0,10);days.push(dayMetrics(date));}const max=Math.max(4,...days.map(d=>Math.max(d.done,0)));const bars=days.map(m=>{const height=m.done?Math.max(5,m.done/max*100):0;const plannedH=m.tasks?Math.max(4,m.tasks/max*100):0;return `<div class="chart-col" data-action="chart-day" data-date="${m.date}" title="${fmtDate(m.date)} · ${m.done} completed · ${m.tasks} planned"><div class="chart-bar planned" style="height:${plannedH}%"></div><div class="chart-bar" style="height:${height}%;z-index:1"></div><span class="chart-date">${new Date(`${m.date}T12:00:00`).getDate()}</span></div>`}).join('');const totalDone=days.reduce((a,x)=>a+x.done,0);const totalsBySubject=subjects.map(s=>({id:s.id,color:s.color,count:s.groups.flatMap(g=>g.chapters).flatMap(c=>c.topics).filter(t=>state.progress[t.id]?.done&&state.progress[t.id]?.completedAt>='2026-12-20'&&state.progress[t.id]?.completedAt<='2027-01-31').length}));const selected=chartHoverDate?dayMetrics(chartHoverDate):null;const recentReports=Object.keys(state.reports).sort().reverse();return `${pageHeading('REAL ACTIVITY DATA','Productivity reports','Charts use saved completion and study-time records only. Dates without records stay unclassified.',`<button class="btn" data-action="export-json">⇩ Export backup</button>`)}<div class="grid stats-grid">${statCard('COMPLETED IN RANGE',totalDone,'20 Dec 2026 — 31 Jan 2027','✓')}${statCard('ACTIVE DAYS',days.filter(d=>d.status==='active').length,'At least one completion or study time','◷')}${statCard('PLANNED, NOT COMPLETE',days.filter(d=>d.status==='planned').length,'Goal/tasks exist, but no completed topics/time','▦')}${statCard('RECORDED INACTIVE',days.filter(d=>d.status==='inactive').length,'Saved day record with no task, goal, time or completion','−')}</div><section class="panel"><div class="panel-head"><div><h2>Daily topic completion</h2><p>20 December 2026 to 31 January 2027 · Hover or tap a date for details</p></div><div class="chart-legend"><span>Completed</span><span>Planned tasks</span></div></div><div class="chart-wrap"><div class="chart">${bars}</div></div><div class="chart-tooltip">${selected?`${fmtDate(selected.date,{weekday:'long',day:'numeric',month:'long'})}: ${selected.done} completed · ${selected.tasks} tasks · ${fmtHours(selected.hours)} study time · ${selected.status}`:'Select a date to inspect its activity.'}</div></section><div class="content-grid"><section class="panel"><div class="panel-head"><div><h2>Subject-wise activity</h2><p>Topics first completed during the selected graph range</p></div></div>${totalsBySubject.map(x=>`<div class="report-subject-row"><span>${x.id}</span><div class="progress-line"><span style="width:${totalDone?x.count/totalDone*100:0}%;background:${x.color}"></span></div><strong>${x.count}</strong></div>`).join('')}</section><section class="panel"><div class="panel-head"><div><h2>Saved daily reports</h2><p>Open a report snapshot from a past date</p></div></div>${recentReports.length?`<div class="revision-list">${recentReports.map(date=>`<div class="revision-entry"><span class="subject-icon">▤</span><div><strong>${fmtDate(date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</strong><small>${state.reports[date].completedTopics?.length||0} completed topics · ${fmtHours(state.reports[date].actualHours||0)}</small></div><button class="btn small" data-action="open-report" data-date="${date}">Open</button></div>`).join('')}</div>`:`<div class="empty-state"><strong>No saved reports yet</strong><p>Use “Save daily report” in the planner.</p></div>`}</section></div>`;}
+
+function renderSettings(){const t=state.theme;return `${pageHeading('PERSONALISE YOUR SPACE','Settings & backup','Customise the look, protect your progress and review the official curriculum sources.','<button class="btn primary" data-action="reset-progress">Reset progress</button>')}<div class="settings-grid"><section class="panel"><div class="panel-head"><div><h2>Theme customisation</h2><p>Colour changes apply instantly across the workspace.</p></div></div><div class="theme-pickers">${[['Accent colour','accent'],['Text colour','text'],['Page background','background'],['Card colour','card']].map(([label,key])=>`<label class="color-field">${label}<input type="color" data-theme="${key}" value="${t[key]}"></label>`).join('')}</div><div class="field-group" style="margin-top:16px"><label class="field-label" for="transparency">Card transparency <b id="transparencyValue" style="float:right;color:var(--accent)">${t.transparency}%</b></label><input id="transparency" type="range" min="0" max="100" value="${t.transparency}" data-theme="transparency"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:13px"><button class="btn" data-action="reset-theme">Reset whole theme</button></div></section><section class="panel"><div class="panel-head"><div><h2>Data backup</h2><p>Export a portable copy or restore one previously saved.</p></div></div><div class="info-note" style="margin-bottom:12px">Your study records are stored locally in this browser using IndexedDB. There is no account or automatic cloud sync. To move between devices, export a JSON backup here and import it on the other device.</div><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><button class="btn primary" data-action="export-json">⇩ Export JSON</button><button class="btn" data-action="import-json">⇧ Import JSON</button></div><div class="field-group" style="margin-top:15px"><label class="field-label">Storage status</label><div class="source-item"><strong style="font-size:10px">${'Browser-local storage'}</strong><p>Saved locally · last change ${new Date(state.updatedAt||Date.now()).toLocaleString('en-IN')}</p></div></div><div class="field-group"><label class="field-label">Offline support</label><div class="source-item"><strong style="font-size:10px">Progressive Web App enabled</strong><p>Serve the folder over HTTPS or localhost, then install from your browser menu. The service worker caches the app shell.</p></div></div></section></div><section class="panel"><div class="panel-head"><div><h2>Curriculum sources & notes</h2><p>Links to CBSE official documents used to seed the tracker.</p></div></div><div class="source-list">${curriculumSources.map(x=>`<div class="source-item"><a href="${x.url}" target="_blank" rel="noopener">${esc(x.label)} ↗</a><p>${esc(x.note)}</p></div>`).join('')}</div><div class="warning-note" style="margin-top:13px"><b>Verification note:</b> IT Code 402 and Hindi Course B 2026–27 are directly linked to their official CBSE PDFs. For English Language & Literature, the PDF is hosted in the 2026–27 curriculum collection, but the detailed pages listing literature, grammar and workbook items are internally headed 2025–26. The English checklist is provisional until a clearly labelled 2026–27 detailed syllabus or school confirmation is available. The study checkpoints are concise tracker items, not an official CBSE topic-by-topic checklist.</div></section>`;}
+
+function openView(view){activeView=view;if(view==='subjects'&&!getSubject(activeSubject))activeSubject=subjects[0].id;render();if(document.body.classList.contains('menu-open'))closeMenu();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function closeMenu(){document.body.classList.remove('menu-open');$('#mobileOverlay').classList.remove('show');}
+function updateDate(date){selectedDate=date;state.selectedDate=date;persist();render();}
+function updateProgress(topicId,done){const old=state.progress[topicId]||{};if(done){state.progress[topicId]={...old,done:true,completedAt:todayISO(),firstCompletedAt:old.firstCompletedAt||todayISO()};state.tasks.filter(t=>t.topicId===topicId&&!t.revision&&!t.done).forEach(t=>{t.done=true;t.completedAt=todayISO()});}else{state.progress[topicId]={...old,done:false,completedAt:null,firstCompletedAt:old.firstCompletedAt||null};state.tasks.filter(t=>t.topicId===topicId&&!t.revision&&t.done).forEach(t=>{t.done=false;t.completedAt=null});}persist();}
+function setChapterDone(chapterId,done){const c=getChapter(chapterId);if(!c)return;c.topics.forEach(t=>updateProgress(t.id,done));toast(done?'Chapter completed':'Chapter reopened',`${done?c.topics.length+' topics marked complete':'Topics returned to pending'}`);}
+function addTopicTask(topic,{revision=false,date=selectedDate,source='topic'}={}){
+  const exists=state.tasks.find(t=>t.topicId===topic.id&&t.date===date&&!t.done&&t.revision===revision);if(exists)return false;
+  state.tasks.push({id:uid(),topicId:topic.id,chapterId:topic.chapterId,subjectId:topic.subjectId,title:topic.title,date,done:false,revision,source,createdAt:new Date().toISOString()});persist();return true;
+}
+function toggleTopicTodo(id){const t=getTopic(id);if(!t)return;const isDone=progressOfTopic(id);const existing=state.tasks.find(x=>x.topicId===id&&x.date===selectedDate&&!x.done&&x.revision===isDone);if(existing){removeTask(existing.id,true);return;}if(isDone){addTopicTask(t,{revision:true});toast('Added to revision','This topic is queued again without changing its first completion date.');}else{addTopicTask(t);toast('Added to To-do',`${t.title} is now in ${fmtDate(selectedDate)}’s list.`);}
+  render();const btn=$(`[data-action="toggle-topic-todo"][data-topic="${id}"]`);if(btn){btn.classList.add('added-pop');setTimeout(()=>btn.classList.remove('added-pop'),500);}}
+function toggleChapterTodo(id){const c=getChapter(id);if(!c)return;const pending=c.topics.filter(t=>!progressOfTopic(t.id));const existing=state.tasks.filter(x=>x.chapterId===id&&x.date===selectedDate&&!x.done&&!x.revision);if(existing.length){existing.forEach(t=>{state.tasks=state.tasks.filter(x=>x.id!==t.id)});persist();toast('Removed from To-do',`${existing.length} task${existing.length===1?'':'s'} removed.`, 'remove');}else{let added=0;pending.forEach(t=>{if(addTopicTask(t))added++});if(added)toast('Added chapter to To-do',`${added} pending topics added to your list.`);else toast('Nothing to add','All topics in this chapter are already completed.','remove');}render();}
+function removeTask(id,animate=false){const node=$(`[data-task-card="${id}"]`);if(animate&&node){node.classList.add('removing');setTimeout(()=>{state.tasks=state.tasks.filter(t=>t.id!==id);persist();render();toast('Removed from To-do','The syllabus button is ready to add it again.','remove')},220);}else{state.tasks=state.tasks.filter(t=>t.id!==id);persist();render();toast('Removed from To-do','The task was removed.','remove');}}
+function completeTask(id,done){const task=state.tasks.find(t=>t.id===id);if(!task)return;task.done=done;task.completedAt=done?todayISO():null;if(done&&task.topicId){if(task.revision){state.revisions.push({id:uid(),topicId:task.topicId,title:task.title,subjectId:task.subjectId,date:todayISO(),taskId:id});}else{updateProgress(task.topicId,true);}}
+  if(!done&&task.revision){const last=state.revisions.findIndex(r=>r.taskId===id);if(last>=0)state.revisions.splice(last,1);}
+  persist();toast(done?'Task completed':'Task reopened',done?(task.revision?'Revision session saved.':'Topic progress updated.'):'The task is pending again.');render();}
+function addChapter(subjectId,groupName,title){if(!state.customContent)state.customContent={};if(!state.customContent[subjectId])state.customContent[subjectId]={chapters:[]};const id=`${subjectId.toLowerCase()}-custom-${uid()}`;state.customContent[subjectId].chapters.push({id,title,groupName,custom:true,topics:[]});persist();updateSubjects();activeSubject=subjectId;expanded.add(id);toast('Chapter added',title);render();}
+function addCustomTopic(chapterId,title){const c=getChapter(chapterId);if(!c)return;const id=`${chapterId}-custom-${uid()}`;if(!state.customContent)state.customContent={};if(!state.customContent[c.subjectId])state.customContent[c.subjectId]={chapters:[],topics:{}};const rawC=(state.customContent[c.subjectId].chapters||[]).find(x=>x.id===chapterId);const topic={id,title,chapterId,subjectId:c.subjectId,custom:true};if(rawC)rawC.topics.push(topic);else{if(!state.customContent[c.subjectId].topics)state.customContent[c.subjectId].topics={};if(!state.customContent[c.subjectId].topics[chapterId])state.customContent[c.subjectId].topics[chapterId]=[];state.customContent[c.subjectId].topics[chapterId].push(topic);}persist();updateSubjects();expanded.add(chapterId);render();toast('Topic added',title);}
+function editTopic(id){const t=getTopic(id);if(!t)return;showModal('Edit topic','Update the topic name.',`<div class="field-group"><label class="field-label" for="modalName">Topic name</label><input class="field" id="modalName" value="${esc(t.title)}" required></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-topic-edit" data-topic="${id}">Save changes</button>`);}
+function deleteTopic(id){const t=getTopic(id);if(!t)return;confirmModal('Delete custom topic','This removes the custom topic and its linked tasks. This action cannot be undone.',()=>{const c=(state.customContent?.[t.subjectId]?.chapters||[]).find(x=>x.id===t.chapterId);if(c)c.topics=c.topics.filter(x=>x.id!==id);else if(state.customContent?.[t.subjectId]?.topics?.[t.chapterId])state.customContent[t.subjectId].topics[t.chapterId]=state.customContent[t.subjectId].topics[t.chapterId].filter(x=>x.id!==id);delete state.progress[id];state.tasks=state.tasks.filter(x=>x.topicId!==id);state.revisions=state.revisions.filter(x=>x.topicId!==id);persist();updateSubjects();render();toast('Topic deleted','Custom topic removed.','remove')});}
+function deleteChapter(id){const c=getChapter(id);if(!c)return;confirmModal('Delete custom chapter','This removes the custom chapter, its topics, progress and linked tasks.',()=>{const arr=state.customContent?.[c.subjectId]?.chapters||[];const raw=arr.find(x=>x.id===id);if(raw){raw.topics.forEach(t=>{delete state.progress[t.id];state.tasks=state.tasks.filter(x=>x.topicId!==t.id)});state.customContent[c.subjectId].chapters=arr.filter(x=>x.id!==id);state.tasks=state.tasks.filter(x=>x.chapterId!==id);persist();updateSubjects();render();toast('Chapter deleted','Custom chapter removed.','remove')}});}
+function showModal(title,description,body,actions){$('#modal').innerHTML=`<h2 id="modalTitle">${title}</h2><p>${description}</p>${body}<div class="modal-actions">${actions}</div>`;$('#modalBackdrop').hidden=false;setTimeout(()=>$('#modal input')?.focus(),30);}
+function hideModal(){$('#modalBackdrop').hidden=true;$('#modal').innerHTML='';}
+function confirmModal(title,description,onConfirm){showModal(title,description,'','<button class="btn" data-action="close-modal">Cancel</button><button class="btn danger" data-action="confirm-modal">Delete</button>');$('#modal').dataset.confirm='delete';pendingConfirm=onConfirm;}
+let pendingConfirm=null;
+function quickTaskModal(){showModal('Add a quick task','Create a personal task for the selected date. It will not change syllabus completion.',`<div class="field-group"><label class="field-label" for="quickTaskName">Task name</label><input class="field" id="quickTaskName" placeholder="e.g. Revise today’s notes" required></div><div class="field-group"><label class="field-label" for="quickTaskSubject">Subject</label><select class="field" id="quickTaskSubject"><option value="GEN">General</option>${subjects.map(s=>`<option value="${s.id}">${s.id} — ${esc(s.name)}</option>`).join('')}</select></div><div class="field-group"><label class="field-label" for="quickTaskDate">Date</label><input class="field" type="date" id="quickTaskDate" value="${selectedDate}"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-quick-task">Add to list</button>`);}
+function quickAddChapterModal(){const s=getSubject(activeSubject);showModal('Add a custom chapter',`Add a chapter to ${s.name}. It will be stored with your local study data.`,`<div class="field-group"><label class="field-label" for="newGroup">Unit / group name</label><input class="field" id="newGroup" list="groupOptions" value="${esc(s.groups[0]?.name||'Custom topics')}"><datalist id="groupOptions">${s.groups.map(g=>`<option value="${esc(g.name)}"></option>`).join('')}</datalist></div><div class="field-group"><label class="field-label" for="newChapter">Chapter title</label><input class="field" id="newChapter" placeholder="Enter chapter name"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-custom-chapter" data-subject="${s.id}">Add chapter</button>`);}
+function addTopicModal(chapterId){const c=getChapter(chapterId);showModal('Add a custom topic',`Add a topic under “${esc(c.title)}”.`, `<div class="field-group"><label class="field-label" for="newTopic">Topic title</label><input class="field" id="newTopic" placeholder="Enter topic name"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-custom-topic" data-chapter="${chapterId}">Add topic</button>`);}
+function manualTimeModal(){showModal('Add study time','Enter the time you actually spent studying. Planned hours should not be entered here.',`<div class="field-group"><label class="field-label" for="manualHours">Actual hours</label><input class="field" id="manualHours" type="number" min="0.1" max="24" step="0.1" placeholder="e.g. 1.5"></div><div class="field-group"><label class="field-label" for="manualDate">Date</label><input class="field" id="manualDate" type="date" value="${selectedDate}"></div><div class="field-group"><label class="field-label" for="manualNote">Note (optional)</label><input class="field" id="manualNote" class="field" placeholder="e.g. Mathematics practice"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-manual-time">Save time</button>`);}
+function editTime(id){const x=state.timeEntries.find(t=>t.id===id);if(!x)return;showModal('Edit study-time entry','Correct the actual study duration or date.',`<div class="field-group"><label class="field-label" for="editHours">Actual hours</label><input class="field" id="editHours" type="number" min="0.1" max="24" step="0.1" value="${x.hours}"></div><div class="field-group"><label class="field-label" for="editDate">Date</label><input class="field" id="editDate" type="date" value="${x.date}"></div><div class="field-group"><label class="field-label" for="editNote">Note</label><input class="field" id="editNote" value="${esc(x.note||'')}"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-time-edit" data-id="${id}">Save changes</button>`);}
+function addRevision(id){const t=getTopic(id);if(!t)return;if(addTopicTask(t,{revision:true})){toast('Added to revision',`${t.title} is queued for revision.`);render();}else toast('Already in revision list','This topic is already awaiting revision.','remove');}
+function saveDay(){const old=state.planner[selectedDate]||{};state.planner[selectedDate]={...old,targetTopics:Number($('#dayTopicGoal').value)||0,targetHours:Number($('#dayHourGoal').value)||0,actualHours:Number($('#dayActualHours').value)||0,notes:$('#dayNotes').value||''};persist();render();toast('Day details saved',`${fmtDate(selectedDate)} is updated.`);}
+function saveDailyReport(){const m=dayMetrics(selectedDate),p=plannerFor(selectedDate);const completed=subjects.flatMap(s=>s.groups).flatMap(g=>g.chapters).flatMap(c=>c.topics).filter(t=>state.progress[t.id]?.done&&state.progress[t.id]?.completedAt===selectedDate).map(t=>({topicId:t.id,title:t.title,subjectId:t.subjectId}));const pending=tasksFor(selectedDate).filter(t=>!t.done).map(t=>({title:t.title,subjectId:t.subjectId,topicId:t.topicId||null}));state.reports[selectedDate]={date:selectedDate,subjects:m.subjectCounts,completedTopics:completed,pendingTopics:pending,dailyTarget:p.targetTopics||0,targetHours:p.targetHours||0,actualHours:m.hours,completionPercentage:(Math.max(m.tasks,m.targetTopics)?Math.round(m.done/Math.max(m.tasks,m.targetTopics)*100):0),revisionActivity:state.revisions.filter(r=>r.date===selectedDate),savedAt:new Date().toISOString()};persist();toast('Daily report saved',`${fmtDate(selectedDate)} report is now in history.`);render();}
+function saveQuickGoal(){const value=Math.max(0,Number($('#quickGoal').value)||0);const p=plannerFor(todayISO());state.planner[todayISO()]={...p,targetTopics:value};persist();toast('Daily target saved',`${value} topic${value===1?'':'s'} set for today.`);render();}
+function startTimer(){state.timer={startedAt:Date.now(),date:todayISO()};persist();render();startClock();toast('Focus session started','The timer is running.');}
+function stopTimer(){if(!state.timer)return;const elapsed=(Date.now()-state.timer.startedAt)/3600000;const date=state.timer.date||todayISO();const hours=Math.max(.01,Math.round(elapsed*100)/100);state.timeEntries.push({id:uid(),date,hours,note:'Focus timer'});state.timer=null;persist();if(activeTimerInterval)clearInterval(activeTimerInterval);activeTimerInterval=null;render();toast('Study time saved',`${fmtHours(hours)} added to ${fmtDate(date)}.`);}
+function startClock(){if(activeTimerInterval)clearInterval(activeTimerInterval);activeTimerInterval=setInterval(()=>{const el=$('#focusClock');if(el&&state.timer)el.textContent=formatElapsed(Date.now()-state.timer.startedAt)},1000);}
+function saveManualTime(){const hours=Number($('#manualHours').value);const date=$('#manualDate').value||selectedDate;if(!(hours>0&&hours<=24)){toast('Enter a valid time','Use a value greater than 0 and no more than 24 hours.','remove');return;}state.timeEntries.push({id:uid(),date,hours:Math.round(hours*100)/100,note:$('#manualNote').value.trim()});persist();hideModal();render();toast('Study time recorded',`${fmtHours(hours)} saved for ${fmtDate(date)}.`);}
+function exportJSON(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`studyos-backup-${todayISO()}.json`;a.click();URL.revokeObjectURL(url);toast('Backup exported','Your progress JSON file is ready.');}
+async function importJSON(file){try{const data=JSON.parse(await file.text());const error=validateBackup(data);if(error){toast('Backup not imported',error,'remove');return;}confirmModal('Restore this backup?','Importing replaces the current local tracker data with the contents of this backup.',async()=>{state={...defaultState(),...data};selectedDate=state.selectedDate||todayISO();currentMonth=new Date(`${selectedDate}T12:00:00`);persist();updateSubjects();render();toast('Backup restored','Your study data has been imported.');});}catch{toast('Invalid JSON file','The selected file could not be parsed.','remove');}}
+function resetProgress(){confirmModal('Reset all study progress?','This clears your local progress, tasks, reports, revision history, time logs and custom chapters. Theme settings will be kept.',()=>{const theme=state.theme;state=defaultState();state.theme=theme;selectedDate=todayISO();state.selectedDate=selectedDate;currentMonth=new Date();persist();updateSubjects();render();toast('Progress reset','Your syllabus checklist is clear.','remove')});}
+function openReport(date){const r=state.reports[date];if(!r)return;showModal(`Daily report · ${fmtDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`,'Saved snapshot for this day.',`<div class="today-overview"><div class="today-metric"><small>Completed</small><strong>${r.completedTopics?.length||0}</strong></div><div class="today-metric"><small>Pending tasks</small><strong>${r.pendingTopics?.length||0}</strong></div><div class="today-metric"><small>Target</small><strong>${r.dailyTarget||0}</strong></div><div class="today-metric"><small>Actual study</small><strong>${fmtHours(r.actualHours||0)}</strong></div></div><div style="margin-top:12px;font-size:10px;color:#aeb7ce"><b>Completed topics</b><ul style="padding-left:18px">${(r.completedTopics||[]).map(t=>`<li>${esc(t.subjectId)} · ${esc(t.title)}</li>`).join('')||'<li>None saved</li>'}</ul><b>Pending topics</b><ul style="padding-left:18px">${(r.pendingTopics||[]).map(t=>`<li>${esc(t.subjectId)} · ${esc(t.title)}</li>`).join('')||'<li>None saved</li>'}</ul></div>`,`<button class="btn primary" data-action="close-modal">Close</button>`);}
+
+app.addEventListener('click',ev=>{
+  buttonRipple(ev);
+  const el=ev.target.closest('[data-action]');if(!el)return;const a=el.dataset.action;
+  switch(a){
+    case 'go-view':openView(el.dataset.view);break;
+    case 'open-subject':activeSubject=el.dataset.subject;subjectSearch='';subjectFilter='all';openView('subjects');break;
+    case 'choose-subject':activeSubject=el.dataset.subject;subjectSearch='';render();break;
+    case 'toggle-expand':expanded.has(el.dataset.chapter)?expanded.delete(el.dataset.chapter):expanded.add(el.dataset.chapter);render();break;
+    case 'expand-all':getSubject(activeSubject).groups.flatMap(g=>g.chapters).forEach(c=>expanded.add(c.id));render();break;
+    case 'collapse-all':expanded.clear();render();break;
+    case 'toggle-topic-todo':toggleTopicTodo(el.dataset.topic);break;
+    case 'toggle-chapter-todo':toggleChapterTodo(el.dataset.chapter);break;
+    case 'remove-task':removeTask(el.dataset.task,true);break;
+    case 'quick-task':quickTaskModal();break;
+    case 'save-quick-task':{const title=$('#quickTaskName').value.trim();const date=$('#quickTaskDate').value||selectedDate;const subjectId=$('#quickTaskSubject').value;if(!title){toast('Add a task name','Task name cannot be blank.','remove');return;}state.tasks.push({id:uid(),title,date,subjectId,done:false,revision:false,source:'quick',createdAt:new Date().toISOString()});persist();selectedDate=date;state.selectedDate=date;hideModal();render();toast('Task added to To-do',title);break;}
+    case 'toggle-chapter-todo':toggleChapterTodo(el.dataset.chapter);break;
+    case 'add-chapter':quickAddChapterModal();break;
+    case 'save-custom-chapter':{const title=$('#newChapter').value.trim();const group=$('#newGroup').value.trim()||'Custom topics';if(!title){toast('Enter a chapter title','Chapter name cannot be blank.','remove');return;}addChapter(el.dataset.subject,group,title);hideModal();break;}
+    case 'add-topic':addTopicModal(el.dataset.chapter);break;
+    case 'save-custom-topic':{const title=$('#newTopic').value.trim();if(!title){toast('Enter a topic title','Topic name cannot be blank.','remove');return;}addCustomTopic(el.dataset.chapter,title);hideModal();break;}
+    case 'edit-topic':editTopic(el.dataset.topic);break;
+    case 'edit-chapter':{const c=getChapter(el.dataset.chapter);showModal('Edit custom chapter','Update the chapter title and its unit/group name.',`<div class="field-group"><label class="field-label" for="modalChapterName">Chapter title</label><input class="field" id="modalChapterName" value="${esc(c.title)}"></div><div class="field-group"><label class="field-label" for="modalGroupName">Unit / group</label><input class="field" id="modalGroupName" value="${esc(c.groupName)}"></div>`,`<button class="btn" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-chapter-edit" data-chapter="${c.id}">Save changes</button>`);break;}
+    case 'save-chapter-edit':{const c=getChapter(el.dataset.chapter);const raw=(state.customContent?.[c.subjectId]?.chapters||[]).find(x=>x.id===c.id);if(raw){raw.title=$('#modalChapterName').value.trim()||raw.title;raw.groupName=$('#modalGroupName').value.trim()||raw.groupName;}persist();updateSubjects();hideModal();render();toast('Chapter updated','Your custom chapter was renamed.');break;}
+    case 'delete-chapter':deleteChapter(el.dataset.chapter);break;
+    case 'save-topic-edit':{const t=getTopic(el.dataset.topic);const title=$('#modalName').value.trim();if(!title){toast('Topic name is required','','remove');return;}const raw=(state.customContent?.[t.subjectId]?.chapters||[]).find(c=>c.id===t.chapterId)?.topics.find(x=>x.id===t.id);if(raw)raw.title=title;persist();updateSubjects();hideModal();render();toast('Topic updated',title);break;}
+    case 'delete-topic':deleteTopic(el.dataset.topic);break;
+    case 'clear-todo':confirmModal('Clear selected day’s to-do list?','This removes tasks from the selected date. Completed syllabus progress and revision history are not erased.',()=>{state.tasks=state.tasks.filter(t=>t.date!==selectedDate);persist();render();toast('To-do list cleared','Tasks removed for the selected date.','remove')});break;
+    case 'select-day':updateDate(el.dataset.date);break;
+    case 'today':currentMonth=new Date();updateDate(todayISO());break;
+    case 'month-prev':currentMonth.setMonth(currentMonth.getMonth()-1);render();break;
+    case 'month-next':currentMonth.setMonth(currentMonth.getMonth()+1);render();break;
+    case 'save-day-plan':saveDay();break;
+    case 'save-report':saveDailyReport();break;
+    case 'save-quick-goal':saveQuickGoal();break;
+    case 'add-revision':addRevision(el.dataset.topic);break;
+    case 'start-timer':startTimer();break;
+    case 'stop-timer':stopTimer();break;
+    case 'manual-time':manualTimeModal();break;
+    case 'save-manual-time':saveManualTime();break;
+    case 'edit-time':editTime(el.dataset.id);break;
+    case 'delete-time':state.timeEntries=state.timeEntries.filter(x=>x.id!==el.dataset.id);persist();render();toast('Time entry deleted','The study time was removed.','remove');break;
+    case 'export-json':exportJSON();break;
+    case 'import-json':$('#importFile').click();break;
+    case 'reset-progress':resetProgress();break;
+    case 'reset-theme':state.theme=defaultState().theme;persist();render();toast('Theme reset','Default midnight theme restored.');break;
+    case 'close-modal':hideModal();break;
+    case 'confirm-modal':if(pendingConfirm){const fn=pendingConfirm;pendingConfirm=null;hideModal();fn();}break;
+    case 'chart-day':chartHoverDate=el.dataset.date;render();break;
+    case 'open-report':openReport(el.dataset.date);break;
+  }
+});
+app.addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.matches('[data-action="toggle-topic"]')){updateProgress(el.dataset.topic,el.checked);render();const t=getTopic(el.dataset.topic);toast(el.checked?'Topic completed':'Topic reopened',t?.title||'Progress updated.');return;}
+  if(el.matches('[data-action="toggle-chapter"]')){setChapterDone(el.dataset.chapter,el.checked);render();return;}
+  if(el.matches('[data-action="complete-task"]')){completeTask(el.dataset.task,el.checked);return;}
+  if(el.id==='selectedDateInput'){updateDate(el.value||todayISO());currentMonth=new Date(`${selectedDate}T12:00:00`);return;}
+  if(el.id==='subjectFilter'){subjectFilter=el.value;render();return;}
+  if(el.matches('[data-theme]')){const key=el.dataset.theme;state.theme[key]=key==='transparency'?Number(el.value):el.value;persist();applyTheme();if(key==='transparency')$('#transparencyValue').textContent=`${el.value}%`;return;}
+  if(el.id==='importFile'&&el.files[0]){importJSON(el.files[0]);el.value='';}
+});
+app.addEventListener('input',ev=>{if(ev.target.id==='subjectSearch'){subjectSearch=ev.target.value;const start=ev.target.selectionStart;render();const next=$('#subjectSearch');next?.focus();next?.setSelectionRange(start,start);}});
+$('#importFile').addEventListener('change',ev=>{if(ev.target.files[0])importJSON(ev.target.files[0]);ev.target.value='';});
+$('#menuToggle').addEventListener('click',()=>{document.body.classList.add('menu-open');$('#mobileOverlay').classList.add('show')});$('#mobileOverlay').addEventListener('click',closeMenu);
+$$('.nav-item[data-view]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
+$('#quickAdd').addEventListener('click',quickTaskModal);
+$('#modalBackdrop').addEventListener('click',ev=>{if(ev.target.id==='modalBackdrop')hideModal()});
+
+$('#modal').addEventListener('click', ev=>{
+  const el=ev.target.closest('[data-action]'); if(!el)return; const a=el.dataset.action;
+  if(a==='close-modal'){hideModal();return;}
+  if(a==='confirm-modal'){if(pendingConfirm){const fn=pendingConfirm;pendingConfirm=null;hideModal();fn();}return;}
+  if(a==='save-quick-task'){
+    const title=$('#quickTaskName').value.trim(),date=$('#quickTaskDate').value||selectedDate,subjectId=$('#quickTaskSubject').value;
+    if(!title){toast('Add a task name','Task name cannot be blank.','remove');return;}
+    state.tasks.push({id:uid(),title,date,subjectId,done:false,revision:false,source:'quick',createdAt:new Date().toISOString()});persist();selectedDate=date;state.selectedDate=date;hideModal();render();toast('Task added to To-do',title);return;
+  }
+  if(a==='save-custom-chapter'){
+    const title=$('#newChapter').value.trim(),group=$('#newGroup').value.trim()||'Custom topics';if(!title){toast('Enter a chapter title','Chapter name cannot be blank.','remove');return;}addChapter(el.dataset.subject,group,title);hideModal();return;
+  }
+  if(a==='save-custom-topic'){
+    const title=$('#newTopic').value.trim();if(!title){toast('Enter a topic title','Topic name cannot be blank.','remove');return;}addCustomTopic(el.dataset.chapter,title);hideModal();return;
+  }
+  if(a==='save-topic-edit'){
+    const t=getTopic(el.dataset.topic),title=$('#modalName').value.trim();if(!title){toast('Topic name is required','','remove');return;}
+    const raw=(state.customContent?.[t.subjectId]?.chapters||[]).find(c=>c.id===t.chapterId)?.topics.find(x=>x.id===t.id);if(raw)raw.title=title;persist();updateSubjects();hideModal();render();toast('Topic updated',title);return;
+  }
+  if(a==='save-chapter-edit'){
+    const c=getChapter(el.dataset.chapter),raw=(state.customContent?.[c.subjectId]?.chapters||[]).find(x=>x.id===c.id);if(raw){raw.title=$('#modalChapterName').value.trim()||raw.title;raw.groupName=$('#modalGroupName').value.trim()||raw.groupName;}persist();updateSubjects();hideModal();render();toast('Chapter updated','Your custom chapter was renamed.');return;
+  }
+  if(a==='save-time-edit'){const x=state.timeEntries.find(t=>t.id===el.dataset.id),hours=Number($('#editHours').value),date=$('#editDate').value||x?.date;if(!x)return;if(!(hours>0&&hours<=24)){toast('Enter a valid time','Use a value greater than 0 and no more than 24 hours.','remove');return;}x.hours=Math.round(hours*100)/100;x.date=date;x.note=$('#editNote').value.trim();persist();hideModal();render();toast('Study time updated','Your saved time entry was changed.');return;}
+  if(a==='save-manual-time'){
+    const hours=Number($('#manualHours').value),date=$('#manualDate').value||selectedDate;if(!(hours>0&&hours<=24)){toast('Enter a valid time','Use a value greater than 0 and no more than 24 hours.','remove');return;}
+    state.timeEntries.push({id:uid(),date,hours:Math.round(hours*100)/100,note:$('#manualNote').value.trim()});persist();hideModal();render();toast('Study time recorded',`${fmtHours(hours)} saved for ${fmtDate(date)}.`);return;
+  }
+});
+
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){hideModal();closeMenu()}if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();openView('subjects');$('#subjectSearch')?.focus();}});
+
+state.selectedDate=selectedDate;updateSubjects();applyTheme();render();if(state.timer)startClock();
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed',err));
+  </script>
+</body>
+</html>

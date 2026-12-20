@@ -1,0 +1,10 @@
+{
+  "name": "cbse-class10-studyos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first CBSE Class 10 study tracker for the 2026–27 session",
+  "scripts": {
+    "test": "node tests/sanity.mjs"
+  }
+}

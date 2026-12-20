@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A personal CBSE Class 10 study tracker for syllabus progress, daily tasks, revision and study time.">
+  <title>StudyOS · CBSE Class 10</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="StudyOS home">
+        <span class="brand-mark">S<span>•</span></span>
+        <span><strong>StudyOS</strong><small>CLASS X · 2026–27</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="subjects"><span>▤</span> Subjects <i id="navChapterCount">0</i></button>
+        <button class="nav-item" data-view="planner"><span>▦</span> Daily planner</button>
+        <button class="nav-item" data-view="todo"><span>☑</span> To-do list <i id="navTaskCount">0</i></button>
+        <button class="nav-item" data-view="revisions"><span>↻</span> Revision</button>
+        <button class="nav-item" data-view="time"><span>◷</span> Study time</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-goal">
+          <div class="mini-goal-top"><span>DAILY FOCUS</span><span id="miniGoalLabel">0%</span></div>
+          <div class="thin-track"><span id="miniGoalBar"></span></div>
+          <small id="miniGoalText">Set a target for today</small>
+        </div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="profile-strip"><div class="avatar">S</div><div><b>My Study Space</b><small>Personal dashboard</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>StudyOS</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="save-state" id="saveState"><span class="save-dot"></span> All changes saved</span>
+          <button class="icon-button" id="quickAdd" title="Add a quick task" aria-label="Add a quick task">＋</button>
+          <button class="date-pill" id="headerDate"></button>
+        </div>
+      </header>
+      <div id="appView" class="view-container" tabindex="-1"></div>
+      <footer class="app-footer"><span>STUDYOS · CLASS X</span><span>Local-first study workspace <i>✦</i></span></footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
